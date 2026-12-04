@@ -215,10 +215,12 @@ export function DataTable({
   caption,
   columns,
   rows,
+  compact = false,
 }: {
   caption: string;
   columns: string[];
   rows: string[][];
+  compact?: boolean;
 }) {
   const uid = useId();
   const hintId = `${uid}-scroll-hint`;
@@ -259,7 +261,7 @@ export function DataTable({
           className="overflow-x-auto rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           <table
-            className="w-full min-w-[34rem] border-collapse text-left text-sm"
+            className={`w-full border-collapse text-left text-sm ${compact ? "" : "min-w-[34rem]"}`}
             {...(scrollable ? { "aria-describedby": hintId } : {})}
           >
             <caption className="mb-3 text-left text-xs uppercase tracking-[0.14em] text-muted-foreground">
