@@ -345,9 +345,15 @@ export function pinterestAttribution(): PinterestAttribution | null {
 export function trackPinterestLanding(): void {
   if (!analyticsEnabled()) return;
   const params = new URLSearchParams(window.location.search);
-  if (params.get("utm_source") !== "pinterest") return;
-  const attribution = validPinterestAttribution(params.get("utm_campaign"), params.get("utm_content"));
-  if (!attribution || params.get("utm_medium") !== PINTEREST_CAMPAIGNS[attribution.campaign].medium) return;
+  // Conflicting repeated fields make the campaign ambiguous. Identical repeats are safe.
+  const fields = ["utm_source", "utm_medium", "utm_campaign", "utm_content"].map((key) => {
+    const [first, ...rest] = params.getAll(key);
+    return rest.every((value) => value === first) ? first : undefined;
+  });
+  const [source, medium, campaign, pin] = fields;
+  if (source !== "pinterest") return;
+  const attribution = validPinterestAttribution(campaign, pin);
+  if (!attribution || medium !== PINTEREST_CAMPAIGNS[attribution.campaign].medium) return;
   const existing = pinterestAttribution();
   try {
     window.sessionStorage.setItem(PINTEREST_ATTRIBUTION_KEY, JSON.stringify(attribution));
