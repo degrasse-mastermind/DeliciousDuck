@@ -9,7 +9,7 @@
  * reach PostHog. Every helper is fire-and-forget and no-ops on the server.
  */
 
-import posthog from "posthog-js";
+import posthog, { type CaptureResult } from "posthog-js";
 import { analyticsEnabled } from "./analytics-gate";
 import { IMPRESSION_PROPERTY_ALLOWLIST } from "./impression-events";
 import { GAME_PLAN_PROPERTY_ALLOWLIST } from "./game-plan-events";
@@ -125,6 +125,31 @@ const POSTHOG_EVENT_PROPERTY_ALLOWLIST: Readonly<Record<string, readonly string[
 };
 
 
+const SDK_URL_PROPERTIES = [
+  "$current_url",
+  "$referrer",
+  "$initial_referrer",
+  "$previous_url",
+  "$initial_current_url",
+  "$session_entry_url",
+  "$session_entry_referrer",
+] as const;
+
+function stripSdkUrlDetails(input: CaptureResult["properties"]): CaptureResult["properties"] {
+  const properties = { ...input };
+  for (const key of SDK_URL_PROPERTIES) {
+    const value = properties[key];
+    if (typeof value !== "string") continue;
+    try {
+      const url = new URL(value, window.location.origin);
+      properties[key] = `${url.origin}${url.pathname}`;
+    } catch {
+      delete properties[key];
+    }
+  }
+  return properties;
+}
+
 /**
  * Initializes PostHog at most once per session.
  *
@@ -158,18 +183,12 @@ export function initPostHog(path?: string): void {
       // otherwise leak via $current_url).
       before_send: (event) => {
         if (!event) return event;
-        const properties = { ...event.properties };
-        for (const key of ["$current_url", "$referrer", "$initial_referrer", "$previous_url"]) {
-          const value = properties[key];
-          if (typeof value !== "string") continue;
-          try {
-            const url = new URL(value, window.location.origin);
-            properties[key] = `${url.origin}${url.pathname}`;
-          } catch {
-            delete properties[key];
-          }
-        }
-        return { ...event, properties };
+        return {
+          ...event,
+          properties: stripSdkUrlDetails(event.properties),
+          ...(event.$set && { $set: stripSdkUrlDetails(event.$set) }),
+          ...(event.$set_once && { $set_once: stripSdkUrlDetails(event.$set_once) }),
+        };
       },
     });
   } catch {

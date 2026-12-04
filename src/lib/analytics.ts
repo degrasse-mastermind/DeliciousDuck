@@ -235,11 +235,33 @@ function shouldSendClick(key: string): boolean {
 
 const EMAIL_ATTRIBUTION_KEY = "dd_email_attribution";
 const PINTEREST_ATTRIBUTION_KEY = "dd_pinterest_attribution";
-const PINTEREST_CAMPAIGN = "buyer-guide-sprint-20260924";
-const PINTEREST_PIN_CONTENT = new Set([
-  "duck-online-compare-v01",
-  "duck-fat-format-choice-v01",
-]);
+const PINTEREST_CAMPAIGNS = {
+  "buyer-guide-sprint-20260924": {
+    medium: "social",
+    pins: ["duck-online-compare-v01", "duck-fat-format-choice-v01"],
+  },
+  december_2026: {
+    medium: "organic_social",
+    pins: [
+      "01_christmas_duck_buy",
+      "02_holiday_duck_fat",
+      "03_holiday_portions",
+      "04_roasting_pan",
+      "05_safe_thawing",
+      "06_christmas_roast",
+    ],
+  },
+} as const;
+
+type PinterestCampaign = keyof typeof PINTEREST_CAMPAIGNS;
+
+function validPinterestAttribution(campaign: unknown, pin: unknown): PinterestAttribution | null {
+  if (typeof campaign !== "string" || typeof pin !== "string") return null;
+  if (!Object.prototype.hasOwnProperty.call(PINTEREST_CAMPAIGNS, campaign)) return null;
+  const key = campaign as PinterestCampaign;
+  if (!(PINTEREST_CAMPAIGNS[key].pins as readonly string[]).includes(pin)) return null;
+  return { campaign: key, pin };
+}
 
 export interface EmailAttribution {
   campaign?: string | undefined;
@@ -294,7 +316,7 @@ export function trackEmailLanding(): void {
 }
 
 export interface PinterestAttribution {
-  campaign: typeof PINTEREST_CAMPAIGN;
+  campaign: PinterestCampaign;
   pin: string;
 }
 
@@ -309,38 +331,29 @@ export function pinterestAttribution(): PinterestAttribution | null {
     const raw = window.sessionStorage.getItem(PINTEREST_ATTRIBUTION_KEY);
     if (!raw) return null;
     const value = JSON.parse(raw) as Partial<PinterestAttribution>;
-    if (
-      value.campaign !== PINTEREST_CAMPAIGN ||
-      typeof value.pin !== "string" ||
-      !PINTEREST_PIN_CONTENT.has(value.pin)
-    ) {
-      return null;
-    }
-    return { campaign: value.campaign, pin: value.pin };
+    return validPinterestAttribution(value?.campaign, value?.pin);
   } catch {
     return null;
   }
 }
 
 /**
- * Captures only the two published Pinterest Pin IDs, once per browser session.
+ * Captures approved Pinterest campaign/pin pairs, deduped against the current session attribution.
  * This allows subsequent affiliate and merchant clicks to be attributed without
  * forwarding arbitrary query parameters or storing visitor identifiers.
  */
 export function trackPinterestLanding(): void {
-  if (typeof window === "undefined") return;
+  if (!analyticsEnabled()) return;
   const params = new URLSearchParams(window.location.search);
-  if (
-    params.get("utm_source") !== "pinterest" ||
-    params.get("utm_medium") !== "social" ||
-    params.get("utm_campaign") !== PINTEREST_CAMPAIGN
-  ) {
-    return;
-  }
-  const pin = params.get("utm_content");
-  if (!pin || !PINTEREST_PIN_CONTENT.has(pin)) return;
-
-  const attribution: PinterestAttribution = { campaign: PINTEREST_CAMPAIGN, pin };
+  // Conflicting repeated fields make the campaign ambiguous. Identical repeats are safe.
+  const fields = ["utm_source", "utm_medium", "utm_campaign", "utm_content"].map((key) => {
+    const [first, ...rest] = params.getAll(key);
+    return rest.every((value) => value === first) ? first : undefined;
+  });
+  const [source, medium, campaign, pin] = fields;
+  if (source !== "pinterest") return;
+  const attribution = validPinterestAttribution(campaign, pin);
+  if (!attribution || medium !== PINTEREST_CAMPAIGNS[attribution.campaign].medium) return;
   const existing = pinterestAttribution();
   try {
     window.sessionStorage.setItem(PINTEREST_ATTRIBUTION_KEY, JSON.stringify(attribution));
