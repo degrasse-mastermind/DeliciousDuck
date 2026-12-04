@@ -267,7 +267,7 @@ export const GUIDES: GuideEntry[] = [
     kind: "reference",
     minutes: 9,
     answer:
-      "A 5–6 lb (2.3–2.7 kg) whole duck takes roughly 2 to 2½ hours at 325°F (163°C), or about 20–25 minutes per pound, plus a 15–20 minute rest. Use time only to plan: before removing the duck from the oven, verify at least 165°F (73.9°C) in the innermost thigh and wing and thickest part of the breast, avoiding bone. A 175°F (79°C) thigh is a texture target, not a safety check for the whole bird.",
+      "For a fully thawed, unstuffed 4–6 lb whole duck at 350°F (177°C), plan 30–35 minutes per pound, plus resting time. A 5 lb duck takes about 2 hours 30 minutes to 2 hours 55 minutes in the oven. Before removing it, verify at least 165°F (74°C) in the innermost thigh and wing and the thickest part of the breast, avoiding bone.",
     related: [
       "/tools/duck-cooking-time-planner",
       "/tools/whole-duck-serving-calculator",

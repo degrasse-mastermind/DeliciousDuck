@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArticleShell,
   Callout,
-  DataTable,
   FaqList,
   Section,
   StepList,
@@ -59,11 +58,11 @@ const FAQ = [
     },
     {
       q: "Can I stuff the cavity?",
-      a: "You can, but a filled cavity slows heat penetration and complicates confirming the safe temperature in all three spots — see the cooking-time guide for how much longer to plan.",
+      a: "Roast the duck unstuffed. Cook stuffing separately to 165°F (74°C) in the center. The timing guide is for unstuffed birds only.",
     },
     {
       q: "Why is my duck taking longer than the planning range?",
-      a: "Home ovens vary in real temperature by 15–25°F even when the dial says otherwise, and a fridge-cold bird starts slower than a tempered one. Trust the thermometer over the clock.",
+      a: "Ovens and birds vary, and a two-stage roast will not follow the steady-oven estimate. Keep roasting until all three thermometer readings reach at least 165°F (74°C).",
     },
   ];
 
@@ -163,28 +162,15 @@ function WholeRoastDuckPage() {
           .
         </p>
         <p>
-          Two oven strategies both work well. The low-render-then-hot-finish route starts at
-          300–325°F (149–163°C) for the first hour or so to melt fat gently without hardening the
-          skin, then finishes at 425–450°F (218–232°C) for the last 20–30 minutes to crisp and
-          colour it. The steady-temperature route holds a single moderate oven, around 350°F
-          (177°C), for the whole roast and relies on time and the fat cap alone for crisping.
-          The two-stage method generally produces crisper skin; the steady method is simpler to
-          manage if you're also cooking other dishes. Neither is "correct" — treat the times
-          below as planning ranges, not guarantees, and use{" "}
+          For a simple roast, use a steady 350°F (177°C). The{" "}
           <Link to="/tools/duck-cooking-time-planner" className="text-primary underline underline-offset-4">
-            the cooking-time planner
+            cooking-time planner
           </Link>{" "}
-          to set a starting point for your bird's weight.
+          estimates oven time for fully thawed, unstuffed, 4–6 lb ducks at that
+          temperature. For the two-stage method below, start at 325°F (163°C) to
+          render the fat, then raise the heat to crisp the skin. The 350°F timing
+          chart does not apply to the two-stage method.
         </p>
-        <DataTable
-          caption="Planning ranges by weight (verify with a thermometer)"
-          columns={["Weight", "Two-stage total", "Steady-oven total"]}
-          rows={[
-            ["1.8–2.0 kg (4–4.5 lb)", "1 hr 45 min – 2 hr 15 min", "2–2.5 hr"],
-            ["2.3–2.7 kg (5–6 lb)", "2–2.5 hr", "2.5–3 hr"],
-            ["2.9–3.2 kg (6.5–7 lb)", "2.25–2.75 hr", "2.75–3.25 hr"],
-          ]}
-        />
         <p className="text-sm text-muted-foreground">
           Drain the tray of rendered fat once or twice through the roast — carefully, with the
           bird held back with tongs or a second pair of hands — so it doesn't smoke or spatter
@@ -204,12 +190,12 @@ function WholeRoastDuckPage() {
           },
           {
             title: "Low render",
-            body: "Roast at 300–325°F (149–163°C) until the fat cap has visibly softened and started to run, roughly the first half of total time.",
+            body: "Roast at 325°F (163°C) until the fat cap visibly softens and starts rendering.",
             watchFor: "A tray filling faster than expected — drain it rather than letting it approach the rim.",
           },
           {
             title: "Hot finish",
-            body: "Raise the oven to 425–450°F (218–232°C) for the last 20–30 minutes to colour and crisp the skin.",
+            body: "Raise the oven to 425–450°F (218–232°C) to brown and crisp the skin. Use the thermometer checks below rather than a fixed finish time.",
           },
           {
             title: "Check temperature in three places",
@@ -260,7 +246,7 @@ function WholeRoastDuckPage() {
           {
             symptom: "Oven is smoking",
             cause: "Rendered fat has overflowed the tray or is scorching on a hot pan surface.",
-            fixNow: "Lower the oven temperature, carefully drain the tray, and ventilate the kitchen.",
+            fixNow: "Lower the oven temperature no further than 325°F (163°C), carefully drain the tray, and ventilate the kitchen.",
             prevent: "Use a tray with real depth and drain it once mid-roast rather than letting fat accumulate.",
           },
         ]}
