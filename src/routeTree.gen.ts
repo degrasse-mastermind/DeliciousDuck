@@ -68,6 +68,7 @@ import { Route as IngredientsDuckSeasoningGuideRouteImport } from './routes/ingr
 import { Route as IngredientsOrangeWithDuckRouteImport } from './routes/ingredients.orange-with-duck'
 import { Route as InternalCommercialLinksRouteImport } from './routes/internal.commercial-links'
 import { Route as InternalDuckDropStudioRouteImport } from './routes/internal.duck-drop-studio'
+import { Route as InternalEquipmentPlannerRouteImport } from './routes/internal.equipment-planner'
 import { Route as InternalGrowthDashboardRouteImport } from './routes/internal.growth-dashboard'
 import { Route as InternalIllustrationsRouteImport } from './routes/internal.illustrations'
 import { Route as InternalIndexingRouteImport } from './routes/internal.indexing'
@@ -421,6 +422,12 @@ const InternalDuckDropStudioRoute = InternalDuckDropStudioRouteImport.update({
   path: '/internal/duck-drop-studio',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InternalEquipmentPlannerRoute =
+  InternalEquipmentPlannerRouteImport.update({
+    id: '/internal/equipment-planner',
+    path: '/internal/equipment-planner',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const InternalGrowthDashboardRoute = InternalGrowthDashboardRouteImport.update({
   id: '/internal/growth-dashboard',
   path: '/internal/growth-dashboard',
@@ -686,6 +693,7 @@ export interface FileRoutesByFullPath {
   '/ingredients/orange-with-duck': typeof IngredientsOrangeWithDuckRoute
   '/internal/commercial-links': typeof InternalCommercialLinksRoute
   '/internal/duck-drop-studio': typeof InternalDuckDropStudioRoute
+  '/internal/equipment-planner': typeof InternalEquipmentPlannerRoute
   '/internal/growth-dashboard': typeof InternalGrowthDashboardRoute
   '/internal/illustrations': typeof InternalIllustrationsRoute
   '/internal/indexing': typeof InternalIndexingRoute
@@ -778,6 +786,7 @@ export interface FileRoutesByTo {
   '/ingredients/orange-with-duck': typeof IngredientsOrangeWithDuckRoute
   '/internal/commercial-links': typeof InternalCommercialLinksRoute
   '/internal/duck-drop-studio': typeof InternalDuckDropStudioRoute
+  '/internal/equipment-planner': typeof InternalEquipmentPlannerRoute
   '/internal/growth-dashboard': typeof InternalGrowthDashboardRoute
   '/internal/illustrations': typeof InternalIllustrationsRoute
   '/internal/indexing': typeof InternalIndexingRoute
@@ -878,6 +887,7 @@ export interface FileRoutesById {
   '/ingredients/orange-with-duck': typeof IngredientsOrangeWithDuckRoute
   '/internal/commercial-links': typeof InternalCommercialLinksRoute
   '/internal/duck-drop-studio': typeof InternalDuckDropStudioRoute
+  '/internal/equipment-planner': typeof InternalEquipmentPlannerRoute
   '/internal/growth-dashboard': typeof InternalGrowthDashboardRoute
   '/internal/illustrations': typeof InternalIllustrationsRoute
   '/internal/indexing': typeof InternalIndexingRoute
@@ -979,6 +989,7 @@ export interface FileRouteTypes {
     | '/ingredients/orange-with-duck'
     | '/internal/commercial-links'
     | '/internal/duck-drop-studio'
+    | '/internal/equipment-planner'
     | '/internal/growth-dashboard'
     | '/internal/illustrations'
     | '/internal/indexing'
@@ -1071,6 +1082,7 @@ export interface FileRouteTypes {
     | '/ingredients/orange-with-duck'
     | '/internal/commercial-links'
     | '/internal/duck-drop-studio'
+    | '/internal/equipment-planner'
     | '/internal/growth-dashboard'
     | '/internal/illustrations'
     | '/internal/indexing'
@@ -1170,6 +1182,7 @@ export interface FileRouteTypes {
     | '/ingredients/orange-with-duck'
     | '/internal/commercial-links'
     | '/internal/duck-drop-studio'
+    | '/internal/equipment-planner'
     | '/internal/growth-dashboard'
     | '/internal/illustrations'
     | '/internal/indexing'
@@ -1243,6 +1256,7 @@ export interface RootRouteChildren {
   GuidesDuckCookingStarterGuideRoute: typeof GuidesDuckCookingStarterGuideRoute
   InternalCommercialLinksRoute: typeof InternalCommercialLinksRoute
   InternalDuckDropStudioRoute: typeof InternalDuckDropStudioRoute
+  InternalEquipmentPlannerRoute: typeof InternalEquipmentPlannerRoute
   InternalGrowthDashboardRoute: typeof InternalGrowthDashboardRoute
   InternalIllustrationsRoute: typeof InternalIllustrationsRoute
   InternalIndexingRoute: typeof InternalIndexingRoute
@@ -1671,6 +1685,13 @@ declare module '@tanstack/react-router' {
       path: '/internal/duck-drop-studio'
       fullPath: '/internal/duck-drop-studio'
       preLoaderRoute: typeof InternalDuckDropStudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/internal/equipment-planner': {
+      id: '/internal/equipment-planner'
+      path: '/internal/equipment-planner'
+      fullPath: '/internal/equipment-planner'
+      preLoaderRoute: typeof InternalEquipmentPlannerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/internal/growth-dashboard': {
@@ -2146,6 +2167,7 @@ const rootRouteChildren: RootRouteChildren = {
   GuidesDuckCookingStarterGuideRoute: GuidesDuckCookingStarterGuideRoute,
   InternalCommercialLinksRoute: InternalCommercialLinksRoute,
   InternalDuckDropStudioRoute: InternalDuckDropStudioRoute,
+  InternalEquipmentPlannerRoute: InternalEquipmentPlannerRoute,
   InternalGrowthDashboardRoute: InternalGrowthDashboardRoute,
   InternalIllustrationsRoute: InternalIllustrationsRoute,
   InternalIndexingRoute: InternalIndexingRoute,
