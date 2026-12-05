@@ -130,11 +130,14 @@ export const catalog = {
   "amazon-sheet-pan-rack": {
     group: "roaster",
     name: "Rimmed sheet pan with oven-safe rack",
-    note: "A shallow rim limits capacity for drippings. Choose the deeper pan if moving hot fat would be awkward.",
+    note: "A shallow rim holds less rendered fat. The included Nordic Ware rack is rated to 400°F. For a hotter finish, choose a pan and rack rated for the full recipe.",
     identity: {
-      status: "Research candidate",
-      model: "Nordic Ware 43172",
-      variant: "Naturals Half Sheet with Oven-Safe Nonstick Grid",
+      status: "Verified",
+      registryId: "amazon-nordic-ware-43172",
+      reviewedAsin: "B07BZLZFRG",
+      evidenceFile: "docs/equipment-planner.md",
+      model: "Nordic Ware 43172 (43172AMZM)",
+      variant: "Natural half sheet with nonstick grid, two pieces",
       manufacturerSource:
         "https://www.nordicware.com/products/naturals-half-sheet-with-oven-safe-nonstick-grid/",
       reviewedOn: "2026-12-04",

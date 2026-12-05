@@ -69,10 +69,11 @@ export function amazonCategoryUrl(id: AmazonCategoryId): string {
   return amazonSearchUrl(AMAZON_CATEGORIES[id]);
 }
 
-/** Verified model identities, reviewed 2026-10-15; see docs/thermometer-experiment-brief.md. */
+/** Reviewed identities. See docs/thermometer-experiment-brief.md and docs/equipment-planner.md. */
 export const AMAZON_PRODUCTS = {
   "amazon-tp19h-thermometer": "B07XXSYLL8",
   "amazon-tp16-thermometer": "B017613C3C",
+  "amazon-nordic-ware-43172": "B07BZLZFRG",
 } as const;
 
 export function amazonProductUrl(id: keyof typeof AMAZON_PRODUCTS): string {

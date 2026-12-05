@@ -61,6 +61,16 @@ describe("internal equipment planner", () => {
     expect(screen.getByRole("status").textContent).toBe("4 of 4 essentials to check");
   });
 
+  it("pairs the verified Nordic Ware set with its rack limit in the roasting options", () => {
+    render(<EquipmentPlanner />);
+    fireEvent.click(screen.getByRole("radio", { name: "Whole roast duck" }));
+    const option = screen
+      .getByText("Rimmed sheet pan with oven-safe rack", { selector: "section strong" })
+      .closest("li")!;
+    expect(option.textContent).toContain("43172AMZM");
+    expect(option.textContent).toContain("400°F");
+  });
+
   it("shows candidate identities only in the editorial ledger and never emits an Amazon link", () => {
     const { container } = render(<EquipmentPlanner />);
     const ledger = screen.getByText(/Editorial catalog review/).closest("details")!;

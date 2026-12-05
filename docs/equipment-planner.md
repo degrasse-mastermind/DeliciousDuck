@@ -20,7 +20,7 @@ For a future commercial release, recheck the live listing and obtain editorial a
 
 ## Nordic Ware half sheet and grid · December 4, 2026
 
-**Research candidate.** The manufacturer and Amazon US search agree on the two-piece natural aluminum half sheet with an oven-safe nonstick grid. The selected Amazon product detail page still needs inspection.
+**Verified.** The selected US listing and Nordic Ware identify the same two-piece set. The internal planner displays the specific model with the manufacturer's limit for the included rack.
 
 | Evidence                                                                                                                                          | Observation                                                                                                                                                                                                    |
 | ------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -28,4 +28,4 @@ For a future commercial release, recheck the live listing and obtain editorial a
 | [Nordic Ware model and UPC table](https://www.nordicware.com/materials/)                                                                          | Both `43172` and `43172AMZM` map to UPC `011172431721`. The similarly named Prism set has a different UPC.                                                                                                     |
 | Amazon.com US search for `B07BZLZFRG`                                                                                                             | The product result named model `43172AMZM`, natural finish, half sheet and oven-safe nonstick grid, two pieces. Its destination contained `/dp/B07BZLZFRG`. A separate sponsored result was the quarter sheet. |
 
-The [untagged US product detail page](https://www.amazon.com/dp/B07BZLZFRG) presented a verification checkbox. Confirm the selected detail page shows the same ASIN and model with the half sheet and grid together before promoting this record. The ASIN is recorded here for research only.
+The [US product detail page](https://www.amazon.com/dp/B07BZLZFRG) displayed ASIN `B07BZLZFRG` in its address, model `43172AMZM` in the title, and UPC `011172431721` in the specifications. The selected size was **Half Sheet with Grid** and the color was **Natural**. The listing described one aluminum half sheet and one nesting nonstick steel grid. Verification covers product identity. Commercial placement requires separate editorial approval.
