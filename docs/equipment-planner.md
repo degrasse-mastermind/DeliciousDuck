@@ -17,3 +17,15 @@ The two thermometer records use the October 15 identity checks in [the experimen
 For a promotion, compare the selected US child listing against the manufacturer model and variant, including package contents. Record the evidence and date, then bind the verified record to its exact existing or separately reviewed product-registry entry. An unclear bundle or different size stays in research. Keep category searches out of model-level recommendations.
 
 For a future commercial release, recheck the live listing and obtain editorial approval for that placement. Use the existing disclosure, commercial-link component, attribution and privacy gates. Never reuse thermometer experiment placements for the planner. No new analytics or outbound Amazon destination is part of this prototype.
+
+## Nordic Ware half sheet and grid · December 4, 2026
+
+**Research candidate.** The manufacturer and Amazon US search agree on the two-piece natural aluminum half sheet with an oven-safe nonstick grid. The selected Amazon product detail page still needs inspection.
+
+| Evidence                                                                                                                                          | Observation                                                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Nordic Ware product specifications and care instructions](https://www.nordicware.com/products/naturals-half-sheet-with-oven-safe-nonstick-grid/) | SKU `43172` includes the half sheet and grid. The rack is rated to 400°F. Exclude this set from any method that takes the rack above that temperature.                                                         |
+| [Nordic Ware model and UPC table](https://www.nordicware.com/materials/)                                                                          | Both `43172` and `43172AMZM` map to UPC `011172431721`. The similarly named Prism set has a different UPC.                                                                                                     |
+| Amazon.com US search for `B07BZLZFRG`                                                                                                             | The product result named model `43172AMZM`, natural finish, half sheet and oven-safe nonstick grid, two pieces. Its destination contained `/dp/B07BZLZFRG`. A separate sponsored result was the quarter sheet. |
+
+The [untagged US product detail page](https://www.amazon.com/dp/B07BZLZFRG) presented a verification checkbox. Confirm the selected detail page shows the same ASIN and model with the half sheet and grid together before promoting this record. The ASIN is recorded here for research only.
