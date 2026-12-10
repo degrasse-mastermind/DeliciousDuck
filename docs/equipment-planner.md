@@ -29,3 +29,7 @@ For a future commercial release, recheck the live listing and obtain editorial a
 | Amazon.com US search for `B07BZLZFRG`                                                                                                             | The product result named model `43172AMZM`, natural finish, half sheet and oven-safe nonstick grid, two pieces. Its destination contained `/dp/B07BZLZFRG`. A separate sponsored result was the quarter sheet. |
 
 The [US product detail page](https://www.amazon.com/dp/B07BZLZFRG) displayed ASIN `B07BZLZFRG` in its address, model `43172AMZM` in the title, and UPC `011172431721` in the specifications. The selected size was **Half Sheet with Grid** and the color was **Natural**. The listing described one aluminum half sheet and one nesting nonstick steel grid. Verification covers product identity. Commercial placement requires separate editorial approval.
+
+## Lodge classic skillet · December 10, 2026
+
+**Verified.** The [U.S. Amazon listing](https://www.amazon.com/dp/B00006JSUA) identifies the 10.25-inch seasoned cast-iron skillet as ASIN `B00006JSUA`, model `L8SK3PLT`, manufacturer part number `17L8SK3`, UPC `075536300801`. Its included component is the frying pan. [Lodge's product page](https://www.lodgecastiron.com/products/round-cast-iron-classic-skillet?variant=51685752439156) identifies the classic 10.25-inch variant as `L8SK3`. [Lodge's UPC table](https://assets.ssisports.net/forms/Lodge%20MAP%20Policy%2001-31-2022.pdf) pairs that SKU with the same UPC. Verification applies to the single skillet only.

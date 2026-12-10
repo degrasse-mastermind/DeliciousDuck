@@ -101,12 +101,15 @@ export const catalog = {
     name: "Cast-iron skillet",
     note: "Holds heat well. Check usable floor space and whether the full pan feels manageable to lift.",
     identity: {
-      status: "Research candidate",
-      model: "Lodge L8SK3",
+      status: "Verified",
+      registryId: "amazon-lodge-l8sk3",
+      reviewedAsin: "B00006JSUA",
+      evidenceFile: "docs/equipment-planner.md",
+      model: "Lodge L8SK3 (L8SK3PLT)",
       variant: "10.25-inch seasoned classic skillet",
       manufacturerSource:
         "https://www.lodgecastiron.com/products/round-cast-iron-classic-skillet?variant=51685752439156",
-      reviewedOn: "2026-12-04",
+      reviewedOn: "2026-12-10",
     },
   },
   "amazon-carbon-steel-skillet": {

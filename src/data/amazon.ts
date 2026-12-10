@@ -73,6 +73,7 @@ export function amazonCategoryUrl(id: AmazonCategoryId): string {
 export const AMAZON_PRODUCTS = {
   "amazon-tp19h-thermometer": "B07XXSYLL8",
   "amazon-tp16-thermometer": "B017613C3C",
+  "amazon-lodge-l8sk3": "B00006JSUA",
   "amazon-nordic-ware-43172": "B07BZLZFRG",
 } as const;
 
