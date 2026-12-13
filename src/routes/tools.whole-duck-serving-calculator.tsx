@@ -6,6 +6,12 @@ import { WholeDuckServingCalculator } from "@/components/tools/WholeDuckServingC
 import { breadcrumbSchema, faqSchema, ldScript, pageMeta } from "@/lib/seo";
 import { ThanksgivingHubLink } from "@/components/site/ThanksgivingPlan";
 import { THANKSGIVING_INBOUND_PLACEMENTS } from "@/data/thanksgiving-hub";
+import {
+  DUCK_LEFTOVER_PERCENT,
+  DUCK_PORTION_ASSUMPTIONS,
+  DUCK_PORTION_GRAMS,
+  DUCK_YIELD_PERCENT,
+} from "@/lib/whole-duck-portions";
 
 export const Route = createFileRoute("/tools/whole-duck-serving-calculator")({
   head: () => ({
@@ -35,10 +41,10 @@ export const Route = createFileRoute("/tools/whole-duck-serving-calculator")({
 const FAQ = [
   {
     q: "How many people does one whole duck serve?",
-    a: "A 2.2 kg (about 4.9 lb) whole duck yields roughly 880 g of cooked meat, which serves four people generously as a main course, or six as part of a larger menu.",
+    a: `A 2.2 kg (about 4.9 lb) whole duck yields roughly 880 g of edible cooked meat at a ${DUCK_YIELD_PERCENT}% yield: four standard ${DUCK_PORTION_GRAMS.standard} g portions, three hearty portions, or six light portions, before planning leftovers.`,
   },
   {
-    q: "Why is the yield only about 40%?",
+    q: `Why is the yield only about ${DUCK_YIELD_PERCENT}%?`,
     a: "Bone, rendered fat, and moisture loss account for most of the difference. Duck carries far more fat than chicken, and a good deal of it leaves the bird during cooking.",
   },
   {
@@ -66,13 +72,35 @@ function CalculatorPage() {
       <section className="mx-auto max-w-6xl px-5 py-14 lg:px-8 lg:py-20">
         <WholeDuckServingCalculator />
 
+        <ConversionPaths
+          sourcePath="/tools/whole-duck-serving-calculator"
+          heading="Find whole ducks in your size"
+          eyebrow="Shop by weight"
+        />
+
         <div className="mt-12">
           <ToolAssumptions
             items={[
-            { label: "Edible cooked yield", value: "40% of raw whole-bird weight, accounting for bone, rendered fat, and moisture loss. A very fatty or very lean bird can move this by several points." },
-            { label: "Cooked meat per person", value: "Light 140 g, standard 180 g, hearty 240 g. These are appetite assumptions, not nutritional recommendations." },
-            { label: "Bird weight", value: "Your entered raw, whole, oven-ready weight — before roasting and before any stuffing." },
-            { label: "Not modelled", value: "Number of courses, side-dish volume, planned leftovers, or carving losses from an unfamiliar bird." },
+              {
+                label: "Edible cooked yield",
+                value: `${DUCK_YIELD_PERCENT}% of raw whole-bird weight, accounting for bone, rendered fat, and moisture loss. Actual yield varies.`,
+              },
+              {
+                label: "Cooked meat per person",
+                value: `${DUCK_PORTION_ASSUMPTIONS}. These are appetite assumptions, not nutritional recommendations.`,
+              },
+              {
+                label: "Bird weight",
+                value: "Enter raw, whole, oven-ready weight before roasting or stuffing.",
+              },
+              {
+                label: "Leftovers",
+                value: `Off by default. Switching it on adds ${DUCK_LEFTOVER_PERCENT}% to the cooked-meat target.`,
+              },
+              {
+                label: "Not modeled",
+                value: "Side-dish quantities or differences in yield between individual birds.",
+              },
             ]}
             note="These are portion-planning assumptions only, with no food-safety component. When in doubt, size up: cold roast duck is far better than a short plate."
           />
@@ -82,9 +110,8 @@ function CalculatorPage() {
           <div>
             <h2 className="font-display text-3xl text-foreground">How the numbers work</h2>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              The calculator starts from cooked meat per person, not raw weight, because raw weight
-              is the number that misleads people. It then divides by the edible yield of a whole
-              duck to get the number of birds, always rounding up — you cannot buy two thirds of a
+              Multiply the cooked portion by guest count, then add the leftovers buffer if selected.
+              Divide that target by the estimated cooked yield of one bird and round up to a whole
               duck.
             </p>
             <dl className="mt-8 divide-y divide-border border-y border-border">
@@ -132,16 +159,9 @@ function CalculatorPage() {
           placement={THANKSGIVING_INBOUND_PLACEMENTS.servingCalculator}
           className="mt-10"
         >
-          Cooking this for Thanksgiving? The bird count above is the first line of a longer
-          schedule — ordering, thawing, a single-oven order of play and carving — set out in our
+          Cooking this for Thanksgiving? The bird count above is the first line of a longer schedule
+          — ordering, thawing, a single-oven order of play and carving — set out in our
         </ThanksgivingHubLink>
-
-        <ConversionPaths
-          sourcePath="/tools/whole-duck-serving-calculator"
-          heading="Turning this weight into an order"
-          eyebrow="Next step"
-          intro="Sold weights come in steps, so check what suppliers actually ship."
-        />
       </section>
     </>
   );

@@ -4,6 +4,12 @@
  * Hubs, "Related Guides" modules, and the sitemap all read from here so a new
  * page becomes discoverable everywhere by adding one entry.
  */
+import {
+  DUCK_PORTION_GRAMS,
+  DUCK_YIELD_PERCENT,
+  duckPortionTargets,
+} from "../lib/whole-duck-portions";
+
 export type GuidePillar = "cook" | "learn" | "buy" | "gear";
 
 export type GuideCluster =
@@ -647,8 +653,7 @@ export const GUIDES: GuideEntry[] = [
     cluster: "sourcing",
     kind: "reference",
     minutes: 8,
-    answer:
-      "Plan on about 1¼ lb (570 g) of whole, bone-in duck per person — so a 5–6 lb bird serves four generously, three if the duck is the centrepiece. For boneless breast, one 6–9 oz (170–250 g) breast per person is right.",
+    answer: `Plan on ${DUCK_PORTION_GRAMS.standard} g cooked per person for a standard main: ${duckPortionTargets(1, "standard").minimumRawKg * 1000} g raw whole duck per person at a ${DUCK_YIELD_PERCENT}% yield, before leftovers. Adjust for appetite and the weight of the birds you can buy.`,
     related: [
       "/tools/whole-duck-serving-calculator",
       "/buy/what-cut-of-duck-to-buy",

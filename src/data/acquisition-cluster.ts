@@ -14,6 +14,12 @@
  *   the commercial-link registry (`src/data/commercial-links.ts`).
  */
 
+import {
+  DUCK_PORTION_ASSUMPTIONS,
+  DUCK_PORTION_GRAMS,
+  DUCK_YIELD_PERCENT,
+} from "../lib/whole-duck-portions";
+
 export interface AcquisitionPageMeta {
   /** Route path, also the canonical URL. Must exist in the guide registry. */
   path: string;
@@ -69,12 +75,11 @@ const CUTS: AcquisitionPageMeta = {
 const QUANTITY: AcquisitionPageMeta = {
   path: "/buy/how-much-duck-per-person",
   intent: "How much duck do I need to buy per person?",
-  answer:
-    "Plan on roughly 180 g (6 oz) of cooked meat per person for a standard main course, then work backward. A whole duck yields about 40% of its raw weight as edible cooked meat, so a 2.2 kg (about 4.9 lb) bird feeds four generously. One duck breast per person is the simple rule for a plated main, and one leg per person for confit.",
+  answer: `Plan on ${DUCK_PORTION_GRAMS.standard} g of cooked meat per person for a standard main. At an estimated ${DUCK_YIELD_PERCENT}% edible yield, four standard servings need at least 2.0 kg of raw whole duck before leftovers. For individual cuts, one breast or confit leg per person is a starting point.`,
   byline: BYLINE,
   updated: UPDATED,
   basedOn: [
-    "The published assumptions behind our whole-duck serving calculator: 40% edible cooked yield, and light, standard, and hearty portions of 140 g, 180 g, and 240 g.",
+    `The same planning assumptions as our whole-duck serving calculator: ${DUCK_YIELD_PERCENT}% edible cooked yield. ${DUCK_PORTION_ASSUMPTIONS} per person.`,
     "Carving and cut structure from our own whole-duck pages, which determine how many portions a bird actually produces.",
     "USDA storage guidance for what to do with the leftovers you deliberately plan for.",
   ],
@@ -253,7 +258,6 @@ export const ACQUISITION_PAGES: AcquisitionPageMeta[] = [
   THANKSGIVING,
   THANKSGIVING_PLAN_HUB,
 ];
-
 
 export function acquisitionPage(path: string): AcquisitionPageMeta | undefined {
   return ACQUISITION_PAGES.find((p) => p.path === path);

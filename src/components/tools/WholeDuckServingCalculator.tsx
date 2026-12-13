@@ -1,60 +1,37 @@
 import { useMemo, useState } from "react";
 import { useCalculatorComplete } from "@/hooks/use-calculator-complete";
+import {
+  DUCK_LEFTOVER_PERCENT,
+  DUCK_YIELD_PERCENT,
+  wholeDuckServings,
+} from "@/lib/whole-duck-portions";
+import type { DuckAppetite } from "@/lib/whole-duck-portions";
 
-type Appetite = "light" | "standard" | "hearty";
-
-const APPETITE: Record<Appetite, { label: string; cookedPerPerson: number; note: string }> = {
+const APPETITE: Record<DuckAppetite, { label: string; note: string }> = {
   light: {
     label: "Light",
-    cookedPerPerson: 140,
     note: "Duck as one course among several, or served with plenty of sides.",
   },
   standard: {
     label: "Standard",
-    cookedPerPerson: 200,
     note: "Duck as the main event with two or three sides.",
   },
   hearty: {
     label: "Hearty",
-    cookedPerPerson: 280,
     note: "Big appetites, or duck served without substantial sides.",
   },
 };
 
-/**
- * Yield model, stated openly so readers can sanity-check it:
- * a whole duck is roughly 40% edible cooked meat after bone,
- * rendered fat, and moisture loss.
- */
-const EDIBLE_YIELD = 0.4;
-
 export function WholeDuckServingCalculator() {
   const [guests, setGuests] = useState(6);
-  const [appetite, setAppetite] = useState<Appetite>("standard");
+  const [appetite, setAppetite] = useState<DuckAppetite>("standard");
   const [leftovers, setLeftovers] = useState(false);
   const [duckWeightKg, setDuckWeightKg] = useState(2.2);
 
-  const result = useMemo(() => {
-    const safeGuests = Math.max(1, Math.min(60, Math.round(guests) || 1));
-    const safeWeight = Math.max(1, Math.min(4, duckWeightKg || 1));
-    const perPerson = APPETITE[appetite].cookedPerPerson * (leftovers ? 1.35 : 1);
-    const cookedNeededG = safeGuests * perPerson;
-    const cookedPerDuckG = safeWeight * 1000 * EDIBLE_YIELD;
-    const ducksExact = cookedNeededG / cookedPerDuckG;
-    const ducks = Math.max(1, Math.ceil(ducksExact));
-    const rawWeightKg = ducks * safeWeight;
-    const surplusG = Math.round(ducks * cookedPerDuckG - cookedNeededG);
-
-    return {
-      ducks,
-      ducksExact,
-      cookedNeededG: Math.round(cookedNeededG),
-      cookedPerDuckG: Math.round(cookedPerDuckG),
-      rawWeightKg,
-      surplusG,
-      perPerson: Math.round(perPerson),
-    };
-  }, [guests, appetite, leftovers, duckWeightKg]);
+  const result = useMemo(
+    () => wholeDuckServings(guests, appetite, leftovers, duckWeightKg),
+    [guests, appetite, leftovers, duckWeightKg],
+  );
 
   useCalculatorComplete({
     calculatorName: "Whole duck serving calculator",
@@ -97,7 +74,7 @@ export function WholeDuckServingCalculator() {
             Appetite
           </legend>
           <div className="mt-3 grid gap-2 sm:grid-cols-3">
-            {(Object.keys(APPETITE) as Appetite[]).map((key) => (
+            {(Object.keys(APPETITE) as DuckAppetite[]).map((key) => (
               <label
                 key={key}
                 className={`cursor-pointer rounded-sm border px-3 py-3 text-center text-sm transition-colors ${
@@ -156,7 +133,8 @@ export function WholeDuckServingCalculator() {
           <span>
             Plan for leftovers
             <span className="block text-xs text-muted-foreground">
-              Adds roughly a third more cooked meat for next-day rillettes, salads, or ragù.
+              Adds {DUCK_LEFTOVER_PERCENT}% more cooked meat for next-day rillettes, salads, or
+              ragù.
             </span>
           </span>
         </label>
@@ -171,8 +149,8 @@ export function WholeDuckServingCalculator() {
           </span>
         </p>
         <p className="mt-3 text-sm text-forest-foreground/80">
-          About {result.rawWeightKg.toFixed(1)} kg (
-          {(result.rawWeightKg * 2.205).toFixed(1)} lb) of raw duck to buy.
+          About {result.rawWeightKg.toFixed(1)} kg ({(result.rawWeightKg * 2.205).toFixed(1)} lb) of
+          raw duck to buy.
         </p>
 
         <dl className="mt-7 space-y-3 border-t border-forest-foreground/15 pt-5 text-sm">
@@ -195,9 +173,9 @@ export function WholeDuckServingCalculator() {
         </dl>
 
         <p className="mt-6 text-xs leading-relaxed text-forest-foreground/60">
-          Calculated at {Math.round(EDIBLE_YIELD * 100)}% edible cooked yield, which accounts for
-          bone, rendered fat, and moisture loss. Adjust the weight slider if your butcher's birds
-          run larger or smaller.
+          Calculated at {DUCK_YIELD_PERCENT}% edible cooked yield, which accounts for bone, rendered
+          fat, and moisture loss. Adjust the weight slider if your butcher's birds run larger or
+          smaller.
         </p>
       </div>
     </div>
