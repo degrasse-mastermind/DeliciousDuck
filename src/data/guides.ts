@@ -316,7 +316,7 @@ export const GUIDES: GuideEntry[] = [
     kind: "reference",
     minutes: 7,
     answer:
-      "Thaw a whole duck in the refrigerator, allowing roughly 24 hours per 4–5 lb (2–2.5 kg), on a tray on the bottom shelf. For a faster thaw, submerge the sealed bird in cold water and change the water every 30 minutes, then cook it the same day. Never thaw duck on the counter.",
+      "Thaw a whole duck in the refrigerator, allowing roughly 24 hours per 4–5 lb (2–2.5 kg), on a tray on the bottom shelf. For a faster thaw, submerge the sealed bird in cold water and change the water every 30 minutes, then cook it immediately after thawing. Never thaw duck on the counter.",
     related: [
       "/cook/whole-roast-duck",
       "/learn/whole-duck-cooking-time",

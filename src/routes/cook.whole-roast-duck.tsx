@@ -96,9 +96,10 @@ function WholeRoastDuckPage() {
           Most whole ducks sold for roasting are Pekin (also labelled Long Island or White
           Pekin), running 1.8–3.2 kg (4–7 lb) with a thin, even fat cover under pale skin. Check
           the packaging date, look for skin that is dry rather than slick or grey, and press the
-          breast gently — it should spring back rather than feel waterlogged. A bird sitting in
-          excess liquid in its tray has likely been frozen and thawed less carefully than you'd
-          want; it will still cook safely, but it will render less cleanly.
+          breast gently — it should spring back rather than feel waterlogged. Liquid in the tray doesn't tell
+          you whether the duck was handled safely. For shipped duck, check the temperature on
+          arrival with a food thermometer. If it's above 40°F (4.4°C), don't eat or taste it;
+          contact the seller.
         </p>
         <p>
           Buy by weight, not by "serves four" labelling. A whole duck yields far less cooked meat
