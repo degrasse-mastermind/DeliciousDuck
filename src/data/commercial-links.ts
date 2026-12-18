@@ -45,6 +45,7 @@ export type CommercialCategory =
   | "sheet_pan"
   | "confit_vessel"
   | "knife"
+  | "saucepan"
   | "owned_product";
 
 export interface CommercialLinkEntry {
@@ -217,6 +218,7 @@ const AMAZON_SEEDS: SeedRow[] = (
     ["amazon-boning-knife", "knife", "Boning knives, for jointing a whole duck and lifting breasts off the bone.", "Shop boning knives on Amazon"],
     ["amazon-enameled-dutch-oven", "confit_vessel", "Enameled cast-iron Dutch ovens, for a lidded, nonreactive vessel that holds a low oven steady.", "Shop enameled Dutch ovens on Amazon"],
     ["amazon-stainless-dutch-oven", "confit_vessel", "Stainless Dutch ovens and deep covered sauté pans, for a lighter vessel that is easy to lift full.", "Shop stainless Dutch ovens on Amazon"],
+    ["amazon-heavy-saucepan", "saucepan", "Heavy-bottomed stainless saucepans, for seeing the caramel color as it changes.", "Shop heavy-bottomed saucepans on Amazon"],
     ["amazon-covered-ceramic-casserole", "confit_vessel", "Covered ceramic casseroles, for oven-only confit in a snug dish you can serve and store from.", "Shop covered ceramic casseroles on Amazon"],
   ] as [AmazonCategoryId, CommercialCategory, string, string][]
 ).map(([id, category, useFor, ctaLabel]) => ({
@@ -342,6 +344,56 @@ export const COMMERCIAL_PLACEMENTS: CommercialPlacement[] = [
     path: "/buy/how-to-choose-duck",
     placement: "choose_duck_sources",
     linkIds: ["culver-duck"],
+  },
+  {
+    path: "/learn/duck-breast-temperature-doneness",
+    placement: "reader_doneness_probe",
+    linkIds: ["amazon-tp19h-thermometer"],
+  },
+  {
+    path: "/cook/whole-roast-duck",
+    placement: "reader_roast_leave_in_probe",
+    linkIds: ["amazon-tp16-thermometer"],
+  },
+  {
+    path: "/learn/how-to-carve-a-duck",
+    placement: "reader_carve_boning_knife",
+    linkIds: ["amazon-boning-knife"],
+  },
+  {
+    path: "/learn/how-to-score-duck-breast",
+    placement: "reader_score_utility_knife",
+    linkIds: ["amazon-utility-knife"],
+  },
+  {
+    path: "/cook/how-to-cook-duck-breast",
+    placement: "reader_breast_cast_iron",
+    linkIds: ["amazon-cast-iron-skillet"],
+  },
+  {
+    path: "/cook/best-sauces-for-duck-breast",
+    placement: "reader_sauce_stainless_pan",
+    linkIds: ["amazon-stainless-clad-skillet"],
+  },
+  {
+    path: "/cook/duck-leg-confit",
+    placement: "reader_confit_rendered_fat",
+    linkIds: ["us-wellness-duck-fat"],
+  },
+  {
+    path: "/recipes/roasted-whole-duck",
+    placement: "reader_roast_recipe_pan_rack",
+    linkIds: ["amazon-roasting-pan-rack"],
+  },
+  {
+    path: "/recipes/duck-leg-confit",
+    placement: "reader_confit_recipe_dutch_oven",
+    linkIds: ["amazon-enameled-dutch-oven"],
+  },
+  {
+    path: "/recipes/duck-a-lorange",
+    placement: "reader_orange_recipe_saucepan",
+    linkIds: ["amazon-heavy-saucepan"],
   },
   // Recipes generally route to buying guides. This one placement is for
   // rendered fat, not duck meat, and has its own disclosure and attribution.
