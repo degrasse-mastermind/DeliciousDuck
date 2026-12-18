@@ -74,9 +74,20 @@ export function amazonCategoryUrl(id: AmazonCategoryId): string {
 export const AMAZON_PRODUCTS = {
   "amazon-tp19h-thermometer": "B07XXSYLL8",
   "amazon-tp16-thermometer": "B017613C3C",
+  "amazon-oxo-fat-separator": "B07V1ZSYVF",
+  "amazon-meater-plus": "B07H8WTFHW",
+  "amazon-ninja-af141": "B0CSZ7WBYW",
+  "amazon-cuisinart-roaster": "B003YLJZ6M",
+  "amazon-oxo-poultry-shears": "B000PGG7ZQ",
+  "amazon-escali-primo": "B0007GAWRS",
+  "amazon-lodge-enamel-six": "B000N501BK",
+  "amazon-cuisinart-mesh-set": "B007TUQF9O",
+  "amazon-anova-precision-three": "B0BQ9F56WV",
 } as const;
 
-export function amazonProductUrl(id: keyof typeof AMAZON_PRODUCTS): string {
+export type AmazonProductId = keyof typeof AMAZON_PRODUCTS;
+
+export function amazonProductUrl(id: AmazonProductId): string {
   const url = new URL("https://" + AMAZON_HOST + "/dp/" + AMAZON_PRODUCTS[id]);
   url.searchParams.set("tag", AMAZON_TAG);
   return url.toString();
