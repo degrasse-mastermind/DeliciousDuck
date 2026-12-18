@@ -218,11 +218,13 @@ describe("placements and journeys", () => {
     expect(paths).toContain("/buy/where-to-buy-duck-online");
     expect(paths).toContain("/cook/how-to-cook-duck-breast");
     expect(paths).toContain("/gear/best-thermometer-for-duck");
-    expect(paths).not.toContain("/learn/duck-breast-temperature-doneness");
+    expect(COMMERCIAL_PLACEMENTS.filter((p) => p.path === "/learn/duck-breast-temperature-doneness")).toEqual([
+      { path: "/learn/duck-breast-temperature-doneness", placement: "reader_doneness_probe", linkIds: ["amazon-tp19h-thermometer"] },
+    ]);
   });
 
   it("gives duck-breast readers a thermometer step and points sourcing at our own guide", () => {
-    const breast = COMMERCIAL_PLACEMENTS.find((p) => p.path === "/cook/how-to-cook-duck-breast");
+    const breast = COMMERCIAL_PLACEMENTS.find((p) => p.placement === "duck_breast_next_steps");
     expect(breast).toBeDefined();
     const categories = breast!.linkIds.map((id) => commercialLinkById(id)!.category);
     expect(categories).toContain("thermometer");

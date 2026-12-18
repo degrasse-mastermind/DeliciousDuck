@@ -1,3 +1,4 @@
+import { ReaderPurchaseOption } from "@/components/site/ReaderPurchaseOption";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArticleShell,
@@ -191,6 +192,11 @@ function WholeRoastDuckPage() {
           bird held back with tongs or a second pair of hands — so it doesn't smoke or spatter
           once it gets hot enough to shimmer.
         </p>
+        <ReaderPurchaseOption
+          placement="reader_roast_leave_in_probe"
+          note="A wired probe can track the roast while the oven is shut. Before serving, check the breast, thigh and wing separately with a thermometer; one leave-in reading is not enough."
+          label="Check the TP16 oven probe on Amazon"
+        />
       </Section>
 
       <StepList

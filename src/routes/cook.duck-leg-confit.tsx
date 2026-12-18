@@ -1,3 +1,4 @@
+import { ReaderPurchaseOption } from "@/components/site/ReaderPurchaseOption";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArticleShell, Callout, DataTable, FaqList, Section, StepList } from "@/components/site/ArticleShell";
 import { DuckConfidenceCard } from "@/components/site/DuckConfidenceCard";
@@ -128,6 +129,11 @@ function DuckLegConfitPage() {
           neutral oil — the legs won't taste identical to an all-duck-fat confit, but they'll still
           poach and protect properly as long as they stay fully covered.
         </p>
+        <ReaderPurchaseOption
+          placement="reader_confit_rendered_fat"
+          note="Short on saved fat? The US Wellness Meats quart can top up what you have. A quart alone may not cover four legs; check the fit of your pot before ordering."
+          label="Shop the duck fat quart"
+        />
       </Section>
 
       <Section id="poach" heading="The low-temperature poach window">

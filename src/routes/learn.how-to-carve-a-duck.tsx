@@ -1,3 +1,4 @@
+import { ReaderPurchaseOption } from "@/components/site/ReaderPurchaseOption";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArticleShell, FaqList, Section, StepList } from "@/components/site/ArticleShell";
 import { RelatedGuides } from "@/components/site/RelatedGuides";
@@ -80,6 +81,11 @@ function HowToCarveADuckPage() {
           while you finish carving, and keep a small bowl nearby for the trimmings that go to
           stock.
         </p>
+        <ReaderPurchaseOption
+          placement="reader_carve_boning_knife"
+          note="Use the sharp knife you already have. If you regularly carve whole birds, a narrow boning knife helps you work around the joints and rib cage."
+          label="Browse boning knives on Amazon"
+        />
       </Section>
 
       <StepList

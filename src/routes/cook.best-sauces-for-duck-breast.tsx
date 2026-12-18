@@ -1,3 +1,4 @@
+import { ReaderPurchaseOption } from "@/components/site/ReaderPurchaseOption";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArticleShell, Section, DataTable } from "@/components/site/ArticleShell";
 import { DuckMatchmaker } from "@/components/site/DuckMatchmaker";
@@ -102,6 +103,11 @@ function Page() {
           <strong>Pitfall:</strong> reducing wine without also reducing stock leaves the sauce
           thin and sharply alcoholic-tasting; both need to concentrate together.
         </p>
+        <ReaderPurchaseOption
+          placement="reader_sauce_stainless_pan"
+          note="If you are buying a pan for both searing and pan sauces, clad stainless steel gives you a light surface to see the fond and lets you deglaze with wine in the same pan."
+          label="Browse stainless-clad skillets on Amazon"
+        />
       </Section>
 
       <Section id="savoury-umami" heading="3. Savoury and umami">

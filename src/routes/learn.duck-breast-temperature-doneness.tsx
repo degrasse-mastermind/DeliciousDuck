@@ -1,3 +1,4 @@
+import { ReaderPurchaseOption } from "@/components/site/ReaderPurchaseOption";
 import { createFileRoute } from "@tanstack/react-router";
 import { distributionMetadata } from "@/lib/distribution-metadata";
 import { trackDuckBreastClusterClick } from "@/lib/analytics";
@@ -248,6 +249,11 @@ function Page() {
           breast sliced immediately off the pan loses more juice onto the board than one rested
           5–8 minutes first.
         </p>
+        <ReaderPurchaseOption
+          placement="reader_doneness_probe"
+          note="A working instant-read probe is enough. If you need one, a folding model is handy for checking the breast from the side. It is not a leave-in probe."
+          label="Check the TP19H instant-read on Amazon"
+        />
       </Section>
 
       <DuckBreastJourney

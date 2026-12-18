@@ -1,3 +1,4 @@
+import { ReaderPurchaseOption } from "@/components/site/ReaderPurchaseOption";
 import { createFileRoute } from "@tanstack/react-router";
 import { AirFryerRecipeLink } from "@/components/site/AirFryerRecipeLink";
 import { AIR_FRYER_INBOUND_PLACEMENTS } from "@/data/air-fryer-inbound";
@@ -146,6 +147,11 @@ function Page() {
               body: "Short, sawing strokes are more likely to wander off depth partway through. One smooth pass at a steady depth keeps the cut even end to end.",
             },
           ]}
+        />
+        <ReaderPurchaseOption
+          placement="reader_score_utility_knife"
+          note="A sharp paring knife works. If you want a short everyday knife that can also score skin, look for a utility knife with a tip you can control."
+          label="Browse kitchen utility knives on Amazon"
         />
       </Section>
 

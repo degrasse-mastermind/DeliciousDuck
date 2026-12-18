@@ -1,3 +1,4 @@
+import { ReaderPurchaseOption } from "@/components/site/ReaderPurchaseOption";
 import { createFileRoute } from "@tanstack/react-router";
 import { distributionMetadata } from "@/lib/distribution-metadata";
 import { AirFryerRecipeLink } from "@/components/site/AirFryerRecipeLink";
@@ -288,6 +289,11 @@ function Page() {
           <li>A splatter screen, purely for cleanup.</li>
           <li>A fat separator or fine strainer, if you render often enough to care.</li>
         </ul>
+        <ReaderPurchaseOption
+          placement="reader_breast_cast_iron"
+          note="Keep your heavy skillet if it already renders evenly. If you need one for the cold-pan method, cast iron holds heat steadily; size it so the breasts fit without crowding."
+          label="Browse cast-iron skillets on Amazon"
+        />
       </Section>
 
       <ShopThisGuide

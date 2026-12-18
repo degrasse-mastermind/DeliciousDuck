@@ -145,7 +145,7 @@ describe("no US Wellness duck-meat placements", () => {
     );
     expect(placements.length).toBeGreaterThan(0);
     for (const p of placements) {
-      expect(["duck_fat_sources", "duck_fat_specialty_note", "recipe_sourcing", "potato_recipe_bulk_duck_fat"]).toContain(
+      expect(["duck_fat_sources", "duck_fat_specialty_note", "recipe_sourcing", "potato_recipe_bulk_duck_fat", "reader_confit_rendered_fat"]).toContain(
         p.placement,
       );
     }

@@ -1,3 +1,4 @@
+import { ReaderPurchaseOption } from "@/components/site/ReaderPurchaseOption";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import {
   ArticleShell,
@@ -259,6 +260,27 @@ function RecipePage() {
             </li>
           ))}
         </ul>
+        {slug === "roasted-whole-duck" && (
+          <ReaderPurchaseOption
+            placement="reader_roast_recipe_pan_rack"
+            note="Use a deep roasting pan and rack you already own if they fit. If buying, check the inside dimensions, pan depth and both pieces’ oven ratings for the recipe’s hottest step."
+            label="Browse roasting pans with racks on Amazon"
+          />
+        )}
+        {slug === "duck-leg-confit" && (
+          <ReaderPurchaseOption
+            placement="reader_confit_recipe_dutch_oven"
+            note="Your existing deep oven-safe pot may be fine. If buying a Dutch oven for confit, choose one that fits the legs snugly in one layer; an oversized pot takes more fat."
+            label="Browse enameled Dutch ovens on Amazon"
+          />
+        )}
+        {slug === "duck-a-lorange" && (
+          <ReaderPurchaseOption
+            placement="reader_orange_recipe_saucepan"
+            note="A heavy-bottomed saucepan gives you more margin when the caramel starts to darken. Use the one you own; if replacing it, look for a light stainless interior so you can see the color change."
+            label="Browse heavy-bottomed saucepans on Amazon"
+          />
+        )}
       </Section>
 
       {showConversionModule && !linksInModuleOnly && (

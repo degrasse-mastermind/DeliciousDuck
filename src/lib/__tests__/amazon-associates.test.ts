@@ -59,13 +59,18 @@ describe("Amazon Associates activation", () => {
     }
   });
 
-  it("places Amazon links only on gear money pages", () => {
+  it("keeps Amazon links on gear pages or registered reader options", () => {
     const amazonIds = new Set(amazonLinks.map((l) => l.id));
     const paths = COMMERCIAL_PLACEMENTS.filter((p) => p.linkIds.some((id) => amazonIds.has(id))).map(
       (p) => p.path,
     );
     expect(paths.length).toBeGreaterThan(0);
-    for (const path of paths) expect(path.startsWith("/gear/")).toBe(true);
+    for (const path of paths) {
+      expect(path.startsWith("/gear/") || COMMERCIAL_PLACEMENTS.some((p) =>
+        p.path === path && p.placement.startsWith("reader_") &&
+        p.linkIds.length === 1 && p.linkIds[0]?.startsWith("amazon-"),
+      )).toBe(true);
+    }
   });
 
   it("emits distinguishable click events per merchant", () => {
