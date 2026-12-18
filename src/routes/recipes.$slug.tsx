@@ -7,7 +7,7 @@ import {
   Section,
   StepList,
 } from "@/components/site/ArticleShell";
-import { ShopThisGuide } from "@/components/site/Commerce";
+import { DisclosureBanner, ShopThisGuide } from "@/components/site/Commerce";
 import { AirFryerMethodCompare } from "@/components/site/AirFryerMethodCompare";
 import { NewsletterSignup } from "@/components/site/NewsletterSignup";
 import { ModuleImpression } from "@/components/site/ModuleImpression";
@@ -18,6 +18,7 @@ import {
 } from "@/data/air-fryer-inbound";
 import { AirFryerRecipeLink } from "@/components/site/AirFryerRecipeLink";
 import { RecipeConversionPaths } from "@/components/site/ConversionPaths";
+import { CommercialLink } from "@/components/site/CommercialLink";
 import { DuckFatDecision } from "@/components/site/DuckFatDecision";
 import { Photograph } from "@/components/site/Photograph";
 import { PHOTO_SIZES } from "@/lib/photo-sources";
@@ -222,6 +223,23 @@ function RecipePage() {
           </Link>{" "}
           rather than guessing — fat and salt do not scale linearly with guest count.
         </p>
+        {slug === "duck-fat-roasted-potatoes" && (
+          <aside aria-label="Buying duck fat" className="rounded-sm border border-border bg-cream p-4">
+            <p className="text-sm leading-relaxed text-foreground">
+              Making one tray? A small jar is enough. If you roast with duck fat regularly or also
+              make confit, the US Wellness Meats quart is a bulk option.
+            </p>
+            <div className="mt-3">
+              <DisclosureBanner compact />
+            </div>
+            <CommercialLink
+              id="us-wellness-duck-fat"
+              placement="potato_recipe_bulk_duck_fat"
+              label="Shop the duck fat quart"
+              className="mt-3"
+            />
+          </aside>
+        )}
       </Section>
 
       <Section id="equipment" heading="Equipment that matters">

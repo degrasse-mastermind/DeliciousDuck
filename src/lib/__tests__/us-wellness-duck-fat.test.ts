@@ -145,7 +145,7 @@ describe("no US Wellness duck-meat placements", () => {
     );
     expect(placements.length).toBeGreaterThan(0);
     for (const p of placements) {
-      expect(["duck_fat_sources", "duck_fat_specialty_note", "recipe_sourcing"]).toContain(
+      expect(["duck_fat_sources", "duck_fat_specialty_note", "recipe_sourcing", "potato_recipe_bulk_duck_fat"]).toContain(
         p.placement,
       );
     }
@@ -181,12 +181,11 @@ describe("no US Wellness duck-meat placements", () => {
       );
       expect(recipeNeedsDuckFat(slug)).toBe(declared);
     }
-    // Recipe pages no longer render merchant CTAs at all: cut-level availability
-    // moves, so they route to the sourcing guide, and to the fat guide when the
-    // recipe actually calls for rendered fat.
+    // Duck-meat sourcing still routes through guides. Rendered fat has one
+    // separately disclosed placement on the roast-potatoes recipe.
     const source = read("src/routes/recipes.$slug.tsx");
     expect(source).not.toContain("<CommercialCallout");
-    expect(source).not.toContain("us-wellness");
+    expect(source.match(/id="us-wellness-duck-fat"/g)).toHaveLength(1);
     expect(source).toContain("/buy/where-to-buy-duck-online");
     expect(source).toContain("needsDuckFat ?");
     expect(source).toContain("/buy/duck-fat-buying-guide");
@@ -279,7 +278,7 @@ describe("disclosure precedes the US Wellness affiliate CTA", () => {
     );
   });
 
-  it("keeps recipe pages free of merchant CTAs and disclosure banners they do not need", () => {
+  it("does not inline any merchant URLs or use a generic merchant callout on recipes", () => {
     const text = read("src/routes/recipes.$slug.tsx");
     expect(text).not.toContain("<CommercialCallout");
     expect(text).not.toContain("grasslandbeefllc");
