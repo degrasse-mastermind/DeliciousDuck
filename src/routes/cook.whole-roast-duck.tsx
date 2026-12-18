@@ -14,6 +14,7 @@ import { SafetyNote } from "@/components/site/SafetyNote";
 import { SourceNotes } from "@/components/site/SourceNotes";
 import { UseTheWholeDuck } from "@/components/site/UseTheWholeDuck";
 import { guideByPath } from "@/data/guides";
+import { trackConversionPathClick } from "@/lib/analytics";
 import { articleSchema, breadcrumbSchema, faqSchema, ldScript, pageMeta } from "@/lib/seo";
 import { NewsletterSignup } from "@/components/site/NewsletterSignup";
 import { DecisionNextSteps } from "@/components/site/DecisionGuide";
@@ -156,12 +157,25 @@ function WholeRoastDuckPage() {
         <p>
           Set the duck breast-side up on a roasting rack over a tray deep enough to catch the fat
           it will render — a whole duck can release 1–2 cups (240–475 ml) of fat over a roast,
-          and an overflowing tray is a real fire risk in a hot oven. Vessel sizing, rack choice,
-          and how to handle a hot pan of fat are covered in the{" "}
-          <Link to="/gear/best-roasting-pan-for-duck" className="text-primary underline underline-offset-4">
-            roasting pan guide
+          and an overflowing tray is a real fire risk in a hot oven.
+        </p>
+        <p className="text-sm">
+          Not sure your setup fits?{" "}
+          <Link
+            to="/gear/best-roasting-pan-for-duck"
+            data-placement="whole_roast_duck_to_roasting_pan_guide"
+            onClick={() =>
+              trackConversionPathClick({
+                destination: "/gear/best-roasting-pan-for-duck",
+                intent: "equipment",
+                placement: "whole_roast_duck_to_roasting_pan_guide",
+              })
+            }
+            className="font-semibold text-primary underline underline-offset-4"
+          >
+            Check your pan and rack before you buy anything
           </Link>
-          .
+          . Start with what you already own.
         </p>
         <p>
           Two oven strategies both work well. The low-render-then-hot-finish route starts at
@@ -296,7 +310,8 @@ function WholeRoastDuckPage() {
         sourcePath="/cook/whole-roast-duck"
         eyebrow="Before you order"
         heading="Buying the bird for this roast"
-        intro="A whole duck of the right weight, and a pan that gives the fat somewhere to go."
+        intro="A whole duck of the right weight is the first step for this roast."
+        omit={["whole_roast_duck_to_roasting_pan_guide"]}
       />
 
       <FaqList items={FAQ} />
