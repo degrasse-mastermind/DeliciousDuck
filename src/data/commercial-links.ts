@@ -343,10 +343,13 @@ export const COMMERCIAL_PLACEMENTS: CommercialPlacement[] = [
     placement: "choose_duck_sources",
     linkIds: ["culver-duck"],
   },
-  // Recipes deliberately carry no merchant CTA: cut-level stock moves between
-  // sellers, so recipe pages route readers to the sourcing guide instead.
-
-
+  // Recipes generally route to buying guides. This one placement is for
+  // rendered fat, not duck meat, and has its own disclosure and attribution.
+  {
+    path: "/recipes/duck-fat-roasted-potatoes",
+    placement: "potato_recipe_bulk_duck_fat",
+    linkIds: ["us-wellness-duck-fat"],
+  },
   {
     path: "/cook/how-to-cook-duck-breast",
     placement: "duck_breast_next_steps",
