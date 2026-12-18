@@ -90,6 +90,12 @@ function RenderFatPage() {
           trimmed. Freeze trim in a bag until you have enough to make a render worthwhile — under
           about 150 g it's barely worth heating a pan for.
         </p>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          Separating a roast’s pan juices from its fat?{" "}
+          <a href="/gear/field-notes/duck-fat-separator" className="text-primary underline underline-offset-4">
+            See when a fat separator is worth using.
+          </a>
+        </p>
       </Section>
 
       <Section id="small-pieces" heading="Why cutting it small matters">

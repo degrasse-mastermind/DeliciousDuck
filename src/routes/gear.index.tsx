@@ -1,3 +1,4 @@
+import { GEAR_FIELD_NOTES, fieldNotePath } from "@/data/gear-field-notes";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHeader } from "@/components/site/PageHeader";
 import { HubOrientation } from "@/components/site/HubOrientation";
@@ -35,7 +36,7 @@ export const Route = createFileRoute("/gear/")({
       ldScript(
         itemListSchema(
           "Duck kitchen equipment guides",
-          GEAR_GUIDES.map((g) => ({ name: g.title, url: g.path })),
+          [...GEAR_GUIDES.map((g) => ({ name: g.title, url: g.path })), ...GEAR_FIELD_NOTES.map((note) => ({ name: note.title, url: fieldNotePath(note.slug) }))],
         ),
       ),
     ],
@@ -57,6 +58,20 @@ function GearPage() {
         <HubSectionMark mark="gear-guides" />
         <h2 className="font-display text-3xl text-foreground">Equipment guides</h2>
         <GuideGrid guides={GEAR_GUIDES} />
+
+        <section className="mt-12 rounded-sm border border-border bg-cream p-5 sm:p-7" aria-labelledby="gear-field-notes">
+          <h2 id="gear-field-notes" className="font-display text-3xl text-foreground">Buying decisions, one tool at a time</h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Start with the problem you’re solving. Each guide explains what to check and when what you already own is enough.</p>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {GEAR_FIELD_NOTES.map((note) => (
+              <li key={note.slug}>
+                <Link to="/gear/field-notes/$slug" params={{ slug: note.slug }} className="inline-block min-h-11 rounded-sm p-1 text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+                  {note.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <ConversionPaths
           sourcePath="/gear"

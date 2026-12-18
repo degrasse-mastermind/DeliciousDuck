@@ -21,6 +21,7 @@ import {
   isUsableUrl,
   type Merchant,
 } from "./affiliates";
+import { GEAR_FIELD_NOTES, fieldNotePath, fieldNotePlacement } from "./gear-field-notes";
 import { amazonCategoryUrl, amazonProductUrl, type AmazonCategoryId } from "./amazon";
 
 /**
@@ -46,6 +47,8 @@ export type CommercialCategory =
   | "confit_vessel"
   | "knife"
   | "saucepan"
+  | "prep_tool"
+  | "appliance"
   | "owned_product";
 
 export interface CommercialLinkEntry {
@@ -230,7 +233,26 @@ const AMAZON_SEEDS: SeedRow[] = (
   url: amazonCategoryUrl(id),
 }));
 
-export const COMMERCIAL_LINKS: CommercialLinkEntry[] = [...SEEDS, ...AMAZON_SEEDS].flatMap((seed) => {
+const FIELD_NOTE_AMAZON_SEEDS: SeedRow[] = GEAR_FIELD_NOTES.flatMap(({ option }) => {
+  if (option.id === "us-wellness-duck-fat") return [];
+  const category: CommercialCategory =
+    option.id === "amazon-meater-plus" ? "thermometer" :
+    option.id === "amazon-cuisinart-roaster" ? "roasting_pan" :
+    option.id === "amazon-lodge-enamel-six" ? "confit_vessel" :
+    option.id === "amazon-ninja-af141" || option.id === "amazon-anova-precision-three" ? "appliance" :
+    "prep_tool";
+  return [{
+    id: option.id,
+    merchantId: "amazon",
+    url: amazonProductUrl(option.id),
+    category,
+    useFor: option.note,
+    ctaLabel: option.label,
+    lastVerified: "2026-12-18",
+  }];
+});
+
+export const COMMERCIAL_LINKS: CommercialLinkEntry[] = [...SEEDS, ...AMAZON_SEEDS, ...FIELD_NOTE_AMAZON_SEEDS].flatMap((seed) => {
   const merchant = MERCHANTS.find((m) => m.id === seed.merchantId);
   if (!merchant) return [];
   const url = seed.url && isMonetized(merchant) ? seed.url : destinationForMerchant(merchant);
@@ -303,6 +325,11 @@ export interface CommercialPlacement {
 }
 
 export const COMMERCIAL_PLACEMENTS: CommercialPlacement[] = [
+  ...GEAR_FIELD_NOTES.map((note) => ({
+    path: fieldNotePath(note.slug),
+    placement: fieldNotePlacement(note.slug),
+    linkIds: [note.option.id],
+  })),
   {
     // Duck meat only, ordered by how well each seller solves reader intent —
     // not by whether it pays us. US Wellness is deliberately absent: their live

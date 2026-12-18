@@ -106,6 +106,7 @@ import { Route as ApiPublicIndexingCoverageRouteImport } from './routes/api/publ
 import { Route as ApiPublicIndexingDiagnosticsRouteImport } from './routes/api/public/indexing-diagnostics'
 import { Route as ApiPublicIndexingSnapshotRouteImport } from './routes/api/public/indexing-snapshot'
 import { Route as ApiWebhooksResendRouteImport } from './routes/api.webhooks.resend'
+import { Route as GearFieldNotesSlugRouteImport } from './routes/gear.field-notes.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -629,6 +630,11 @@ const ApiWebhooksResendRoute = ApiWebhooksResendRouteImport.update({
   path: '/api/webhooks/resend',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GearFieldNotesSlugRoute = GearFieldNotesSlugRouteImport.update({
+  id: '/field-notes/$slug',
+  path: '/field-notes/$slug',
+  getParentRoute: () => GearRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -728,6 +734,7 @@ export interface FileRoutesByFullPath {
   '/api/public/indexing-diagnostics': typeof ApiPublicIndexingDiagnosticsRoute
   '/api/public/indexing-snapshot': typeof ApiPublicIndexingSnapshotRoute
   '/api/webhooks/resend': typeof ApiWebhooksResendRoute
+  '/gear/field-notes/$slug': typeof GearFieldNotesSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -820,6 +827,7 @@ export interface FileRoutesByTo {
   '/api/public/indexing-diagnostics': typeof ApiPublicIndexingDiagnosticsRoute
   '/api/public/indexing-snapshot': typeof ApiPublicIndexingSnapshotRoute
   '/api/webhooks/resend': typeof ApiWebhooksResendRoute
+  '/gear/field-notes/$slug': typeof GearFieldNotesSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -920,6 +928,7 @@ export interface FileRoutesById {
   '/api/public/indexing-diagnostics': typeof ApiPublicIndexingDiagnosticsRoute
   '/api/public/indexing-snapshot': typeof ApiPublicIndexingSnapshotRoute
   '/api/webhooks/resend': typeof ApiWebhooksResendRoute
+  '/gear/field-notes/$slug': typeof GearFieldNotesSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -1021,6 +1030,7 @@ export interface FileRouteTypes {
     | '/api/public/indexing-diagnostics'
     | '/api/public/indexing-snapshot'
     | '/api/webhooks/resend'
+    | '/gear/field-notes/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -1113,6 +1123,7 @@ export interface FileRouteTypes {
     | '/api/public/indexing-diagnostics'
     | '/api/public/indexing-snapshot'
     | '/api/webhooks/resend'
+    | '/gear/field-notes/$slug'
   id:
     | '__root__'
     | '/'
@@ -1212,6 +1223,7 @@ export interface FileRouteTypes {
     | '/api/public/indexing-diagnostics'
     | '/api/public/indexing-snapshot'
     | '/api/webhooks/resend'
+    | '/gear/field-notes/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1939,6 +1951,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiWebhooksResendRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gear/field-notes/$slug': {
+      id: '/gear/field-notes/$slug'
+      path: '/field-notes/$slug'
+      fullPath: '/gear/field-notes/$slug'
+      preLoaderRoute: typeof GearFieldNotesSlugRouteImport
+      parentRoute: typeof GearRoute
+    }
   }
 }
 
@@ -1997,6 +2016,7 @@ interface GearRouteChildren {
   GearBestRoastingPanForDuckRoute: typeof GearBestRoastingPanForDuckRoute
   GearBestThermometerForDuckRoute: typeof GearBestThermometerForDuckRoute
   GearIndexRoute: typeof GearIndexRoute
+  GearFieldNotesSlugRoute: typeof GearFieldNotesSlugRoute
 }
 
 const GearRouteChildren: GearRouteChildren = {
@@ -2006,6 +2026,7 @@ const GearRouteChildren: GearRouteChildren = {
   GearBestRoastingPanForDuckRoute: GearBestRoastingPanForDuckRoute,
   GearBestThermometerForDuckRoute: GearBestThermometerForDuckRoute,
   GearIndexRoute: GearIndexRoute,
+  GearFieldNotesSlugRoute: GearFieldNotesSlugRoute,
 }
 
 const GearRouteWithChildren = GearRoute._addFileChildren(GearRouteChildren)

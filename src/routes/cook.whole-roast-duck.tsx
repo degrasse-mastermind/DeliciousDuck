@@ -197,6 +197,12 @@ function WholeRoastDuckPage() {
           note="A wired probe can track the roast while the oven is shut. Before serving, check the breast, thigh and wing separately with a thermometer; one leave-in reading is not enough."
           label="Check the TP16 oven probe on Amazon"
         />
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          Choosing between a cable and a cordless probe?{" "}
+          <a href="/gear/field-notes/wireless-probe-for-whole-duck" className="text-primary underline underline-offset-4">
+            Read the wireless vs. wired decision before buying.
+          </a>
+        </p>
       </Section>
 
       <StepList

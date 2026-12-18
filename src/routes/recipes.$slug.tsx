@@ -342,6 +342,12 @@ function RecipePage() {
       {slug === "air-fryer-duck-breast" && (
         <>
           <AirFryerMethodCompare />
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            Deciding whether to cook both breasts in one batch?{" "}
+            <Link to="/gear/field-notes/$slug" params={{ slug: "five-quart-air-fryer-for-duck" }} className="text-primary underline underline-offset-4">
+              Check the basket fit before you start.
+            </Link>
+          </p>
           <div className="mt-16">
             <NewsletterSignup id={AIR_FRYER_NEWSLETTER_PLACEMENT} interest="duck-breast" />
           </div>

@@ -94,9 +94,11 @@ describe("sitemap lastmod", () => {
     }
   });
 
-  it("omits lastmod rather than inventing one for dynamic recipe URLs", () => {
+  it("omits lastmod rather than inventing one for shared-data recipe and gear notes", () => {
     const missing = sitemapPaths().filter((p) => !sitemapLastmod(p));
-    for (const path of missing) expect(path.startsWith("/recipes/")).toBe(true);
+    for (const path of missing) {
+      expect(path.startsWith("/recipes/") || path.startsWith("/gear/field-notes/")).toBe(true);
+    }
   });
 });
 

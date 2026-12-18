@@ -1,3 +1,4 @@
+import { GEAR_FIELD_NOTES, fieldNotePath } from "@/data/gear-field-notes";
 /**
  * Shared sitemap builder.
  *
@@ -71,6 +72,7 @@ export function sitemapEntries(): SitemapEntry[] {
     { path: "/learn", changefreq: "weekly", priority: "0.9" },
     { path: "/buy", changefreq: "monthly", priority: "0.8" },
     { path: "/gear", changefreq: "monthly", priority: "0.8" },
+    ...GEAR_FIELD_NOTES.map((note) => ({ path: fieldNotePath(note.slug), changefreq: "monthly" as const })),
     { path: "/ingredients", changefreq: "monthly", priority: "0.7" },
     { path: "/tools", changefreq: "monthly", priority: "0.8" },
     { path: STARTER_GUIDE.path, changefreq: "monthly", priority: "0.9" },
@@ -115,9 +117,9 @@ export function sitemapPaths(): string[] {
  * `<lastmod>` for one path, or `undefined`.
  *
  * The only source is `PAGE_DATES`, generated from the git history of that
- * page's own route file — a real, page-specific revision date. Paths with no
- * entry (the dynamic `/recipes/$slug` pages, whose content lives in a shared
- * data module and so has no per-URL timestamp) get no `<lastmod>` at all
+ * page's own route file — a real, page-specific revision date. Dynamic recipes
+ * and gear field notes live in shared data. Paths without a per-URL timestamp
+ * get no `<lastmod>` at all
  * rather than a build-time or crawl-time stand-in, which would tell crawlers
  * every page changed whenever the site was rebuilt.
  */
