@@ -31,7 +31,7 @@ export const TOOLS: DuckTool[] = [
     slug: "duck-cooking-time-planner",
     name: "Duck Cooking-Time Planner",
     summary:
-      "Enter whole-duck weight and oven temperature to get a planning range — then verify the finish with a thermometer.",
+      "Plan a 350°F roast for a thawed, unstuffed 4–6 lb whole duck, then verify doneness with a thermometer.",
     status: "live",
     to: "/tools/duck-cooking-time-planner",
     useCase: "Planning dinner timing",
