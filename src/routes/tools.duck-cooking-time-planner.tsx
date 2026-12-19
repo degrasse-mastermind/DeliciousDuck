@@ -13,7 +13,7 @@ export const Route = createFileRoute("/tools/duck-cooking-time-planner")({
     ...pageMeta({
       title: "Duck Cooking-Time Planner | DeliciousDuck",
       description:
-        "Plan a roasting window for a whole duck by weight and oven temperature, with a suggested prep-start time. A planning estimate, not a doneness test.",
+        "Plan a 350°F roast for a fully thawed, unstuffed 4–6 lb whole duck, with a suggested prep-start time.",
       path: "/tools/duck-cooking-time-planner",
     }),
     scripts: [
@@ -40,8 +40,8 @@ const FAQ = [
     a: "No. It only tells you roughly when to start checking. Doneness is always confirmed with a food thermometer, not a clock.",
   },
   {
-    q: "Why do stuffed and fridge-cold birds take longer?",
-    a: "Stuffing slows heat reaching the cavity, and a cold start means more of the cook goes into raising the bird's core temperature before it can brown.",
+    q: "Can I use the planner for a stuffed duck?",
+    a: "No. This estimate applies only to fully thawed, unstuffed whole ducks. Cook stuffing separately or follow a tested stuffed-poultry recipe and check the stuffing with a food thermometer.",
   },
 ];
 
@@ -51,7 +51,7 @@ function Page() {
       <PageHeader
         eyebrow="Tool"
         title="Duck Cooking-Time Planner"
-        intro="Get a realistic planning window for roasting a whole duck, plus a suggested time to start prepping so dinner lands on schedule."
+        intro="Plan your start time for a fully thawed, unstuffed 4–6 lb whole duck roasted at 350°F."
         trail={[
           { name: "Tools", to: "/tools" },
           { name: "Duck Cooking-Time Planner", to: "/tools/duck-cooking-time-planner" },
@@ -64,13 +64,11 @@ function Page() {
         <div className="mt-12">
           <ToolAssumptions
             items={[
-            { label: "Base timings", value: "Per-kilo roasting ranges for a typical domestic oven at the stated temperature, drawn from established technique rather than lab testing." },
-            { label: "Stuffed birds", value: "Add 12% to total time as a planning allowance; a stuffed cavity also needs its own temperature check." },
-            { label: "Straight from the fridge", value: "Add 6% to total time for a bird that has not sat out to lose its chill." },
+            { label: "Base timings", value: "FoodSafety.gov lists 30–35 minutes per pound at 350°F for a 4–6 lb unstuffed whole duck." },
             { label: "Resting", value: "A 20-minute rest is built into the schedule and assumed to be uncovered or loosely tented." },
             { label: "Not modelled", value: "Oven calibration drift, convection versus conventional, bird shape, rack position, tray crowding, or altitude." },
             ]}
-            note="This is a planning estimate, not a doneness test — real cooking time routinely differs by twenty minutes or more. Finish every bird on a calibrated instant-read thermometer, not on the clock."
+            note="This is a planning estimate, not a doneness test. Confirm the minimum internal temperature with a food thermometer."
           />
         </div>
 
@@ -86,12 +84,9 @@ function Page() {
         <div className="mt-16 max-w-3xl">
           <h2 className="font-display text-3xl text-foreground">How the numbers work</h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-            Each oven-temperature preset uses a minutes-per-kilogram band drawn from common
-            roasting practice: lower heat renders more fat and gives a wider, more forgiving
-            window; higher heat crisps skin faster but narrows the margin for error. The planner
-            multiplies that band by your bird's weight, then nudges it upward if the duck is
-            stuffed or going in cold from the fridge — both slow how quickly heat reaches the
-            centre.
+            The <a href="https://www.foodsafety.gov/food-safety-charts/meat-poultry-charts#poultry" className="text-primary underline underline-offset-4">FoodSafety.gov roasting chart</a>
+            {" "}gives 30–35 minutes per pound for a 4–6 lb unstuffed whole duck at 350°F.
+            The planner does not extrapolate to other weights, oven settings or filled cavities.
           </p>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">
             The suggested prep-start time works backward from your target serving time, adding the

@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArticleShell, Callout, DataTable, FaqList, Section } from "@/components/site/ArticleShell";
+import { ArticleShell, DataTable, FaqList, Section } from "@/components/site/ArticleShell";
 import { ConversionPaths } from "@/components/site/ConversionPaths";
 import { RelatedGuides } from "@/components/site/RelatedGuides";
-import { SourceNotes } from "@/components/site/SourceNotes";
 import { guideByPath } from "@/data/guides";
 import { articleSchema, breadcrumbSchema, faqSchema, ldScript, pageMeta } from "@/lib/seo";
+
+import { wholeDuckRoastPlan } from "@/lib/whole-duck-roast-plan";
 
 const GUIDE = guideByPath("/learn/whole-duck-cooking-time")!;
 
@@ -40,7 +41,7 @@ export const Route = createFileRoute("/learn/whole-duck-cooking-time")({
 const FAQ = [
     {
       q: "Why did my duck take an hour longer than the chart said?",
-      a: "The most common causes are an oven running cooler than its dial, a bird that went in fridge-cold rather than tempered, or a filled cavity. All three add real time; none of them are unusual.",
+      a: "Ovens and birds vary. Verify your oven temperature, use a fully thawed bird, leave the cavity empty, and keep roasting until all three thermometer readings reach at least 165°F (74°C).",
     },
     {
       q: "Is it safe to go by the clock alone if I trust my oven?",
@@ -78,7 +79,7 @@ function WholeDuckCookingTimePage() {
           <Link to="/tools/duck-cooking-time-planner" className="text-primary underline underline-offset-4">
             the duck cooking-time planner
           </Link>{" "}
-          to generate a starting estimate for your bird's exact weight, and{" "}
+          to generate a starting estimate for a bird within the 4–6 lb range, and{" "}
           <Link to="/tools/whole-duck-serving-calculator" className="text-primary underline underline-offset-4">
             the serving calculator
           </Link>{" "}
@@ -86,72 +87,64 @@ function WholeDuckCookingTimePage() {
         </p>
       </Section>
 
-      <Section id="planning-ranges" heading="Planning ranges by weight and oven temperature">
+      <Section id="planning-ranges" heading="Whole duck roasting times at 350°F">
         <p>
-          The ranges below assume a fridge-cold, unstuffed bird roasted breast-side up on a rack.{" "}
-          If you are still deciding what to roast it in, the{" "}
+          The{" "}
+          <a href="https://www.foodsafety.gov/food-safety-charts/meat-poultry-charts#poultry" className="text-primary underline underline-offset-4">
+            federal roasting chart
+          </a>{" "}
+          gives 30–35 minutes per pound at 350°F (177°C) for fully thawed, unstuffed
+          whole ducks weighing 4–6 lb. These are oven times before resting, not
+          doneness checks. They do not apply to a different oven temperature,
+          a two-stage roast, or a bird outside the weight range.
+        </p>
+        <DataTable
+          compact
+          caption="Estimated oven time at 350°F (177°C), before resting"
+          columns={["Duck weight", "Estimated oven time"]}
+          rows={[4, 5, 6].map((weight) => {
+            const { minTotal, maxTotal } = wholeDuckRoastPlan(weight, "lb", "")!;
+            return [`${weight} lb`, `${minTotal}–${maxTotal} min`];
+          })}
+        />
+        <p>
+          Before removing the bird, check the innermost thigh and wing and the
+          thickest part of the breast, avoiding bone. All three must reach at least
+          165°F (74°C). If any spot is below that, keep roasting and recheck.
+        </p>
+        <p>
+          Use a deep roasting pan and a rack. See the{" "}
           <Link to="/gear/best-roasting-pan-for-duck" className="text-primary underline underline-offset-4">
             roasting pan guide
           </Link>{" "}
-          covers sizing and fat capacity.
-          They are wide on purpose — real ovens, real birds and real thermometers disagree more
-          than recipe cards admit.
-        </p>
-        <DataTable
-          caption="Whole duck planning ranges (unstuffed, fridge-cold start)"
-          columns={["Weight", "Low oven, 300–325°F (149–163°C)", "Moderate oven, 350°F (177°C)", "Hot oven, 425–450°F (218–232°C)", "Verify with a thermometer"]}
-          rows={[
-            ["1.8–2.0 kg (4–4.5 lb)", "2.5–3 hr", "2–2.5 hr", "1.25–1.5 hr", "Thigh, wing and breast ≥165°F (73.9°C)"],
-            ["2.3–2.7 kg (5–6 lb)", "3–3.5 hr", "2.5–3 hr", "1.5–1.75 hr", "Thigh, wing and breast ≥165°F (73.9°C)"],
-            ["2.9–3.2 kg (6.5–7 lb)", "3.5–4 hr", "3–3.5 hr", "1.75–2 hr", "Thigh, wing and breast ≥165°F (73.9°C)"],
-          ]}
-        />
-        <p className="text-sm text-muted-foreground">
-          Check the innermost thigh and wing and the thickest part of the breast, avoiding bone.
-          All three must reach at least 165°F (73.9°C) before you remove the bird from the oven.
-        </p>
-        <p className="text-sm text-muted-foreground">
-          A hot, uninterrupted oven roasts fastest but crisps unevenly without a low-render stage
-          first; most whole-duck methods, including our own, combine a low stage with a hot finish
-          rather than holding one temperature throughout. See the{" "}
+          for sizing and the{" "}
           <Link to="/cook/whole-roast-duck" className="text-primary underline underline-offset-4">
             whole roast duck guide
           </Link>{" "}
-          for that sequencing.
+          for preparation and thermometer placement.
         </p>
       </Section>
 
       <Section id="calibration" heading="Oven calibration and convection variance">
         <p>
-          Most home ovens run 15–25°F (8–14°C) off their dial setting, and that error is rarely
-          consistent across the whole cavity — the back or top can run noticeably hotter than the
-          front or bottom. An oven thermometer left on the rack for a week of normal use will tell
-          you more about your actual oven than any online calculator can. Convection (fan) ovens
-          typically shave 15–20% off standard roasting times and produce more even browning; if
-          your recipe or the ranges above assume a conventional oven, start checking a convection
-          roast noticeably earlier.
+          An oven thermometer can help you verify the oven setting. Convection and
+          differences between ovens can change the timing, so do not treat the
+          upper end of the range as a deadline.
         </p>
       </Section>
 
-      <Section id="starting-temp" heading="Fridge-cold vs tempered starts">
+      <Section id="starting-temp" heading="Start with a fully thawed duck">
         <p>
-          A duck taken straight from the fridge takes longer to come up to temperature than one
-          rested at room temperature for 30–45 minutes first, and the difference can be 15–20
-          minutes over a full roast. Food-safety guidance limits how long raw poultry should sit
-          out of refrigeration, so "tempering" a duck means a short counter rest before it goes in
-          the oven, not an extended one — keep it under an hour and go straight into a hot oven
-          afterward.
+          The planning range assumes a fully thawed bird. Thaw it safely in the
+          refrigerator rather than using a counter rest to speed it up.
         </p>
       </Section>
 
-      <Section id="stuffing" heading="Why stuffing complicates doneness">
+      <Section id="stuffing" heading="Cook stuffing separately">
         <p>
-          Filling the cavity with stuffing, fruit or aromatics adds mass that has to come up to a
-          safe temperature along with the bird, and it slows heat penetration to the surrounding
-          meat because the filling insulates the cavity walls. A stuffed whole duck commonly needs
-          20–40 minutes longer than the unstuffed ranges above, and the stuffing itself must also
-          reach 165°F (73.9°C) — use a thermometer to check it in addition to the three spots in the bird. If timing
-          precision matters for your dinner, cook aromatics loosely and stuffing separately.
+          Roast the duck unstuffed, as the federal duck-specific chart recommends.
+          Bake stuffing in a separate dish and check its center reaches 165°F (74°C).
+          Do not add a fixed number of minutes to these estimates for a filled cavity.
         </p>
       </Section>
 
