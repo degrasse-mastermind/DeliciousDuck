@@ -258,6 +258,12 @@ export const MODULE_PLACEMENTS = {
   recipeEquipment: "recipe_equipment_module",
   guideOfferGroup: "commercial_offer_group_module",
   seasonalBanner: "home_announcement_thanksgiving_hub",
+  wholeDuckTimingReadiness: "whole_duck_timing_readiness_module",
+  wholeDuckPlannerReadiness: "whole_duck_planner_readiness_module",
+  wholeDuckServingNextStep: "whole_duck_serving_next_step_module",
+  wholeRoastBuying: "whole_roast_buying_module",
+  wholeRoastProbe: "whole_roast_probe_module",
+  wholeRoastDecision: "whole_roast_decision_module",
   /** Fake-door premium waitlist under a generated Duck Game Plan. */
   gamePlanPremiumWaitlist: "duck_game_plan_premium_waitlist",
 } as const;

@@ -1,14 +1,20 @@
 import { ToolAssumptions } from "@/components/tools/ToolAssumptions";
 import { createFileRoute } from "@tanstack/react-router";
+import { z } from "zod";
 import { PageHeader } from "@/components/site/PageHeader";
 import { SafetyNote } from "@/components/site/SafetyNote";
 import { RelatedGuides } from "@/components/site/RelatedGuides";
 import { SourceNotes } from "@/components/site/SourceNotes";
 import { FaqList } from "@/components/site/ArticleShell";
+import { ConversionPaths } from "@/components/site/ConversionPaths";
+import { ModuleImpression } from "@/components/site/ModuleImpression";
+import { MODULE_PLACEMENTS } from "@/lib/impression-events";
 import { CookingTimePlanner } from "@/components/tools/CookingTimePlanner";
 import { breadcrumbSchema, faqSchema, ldScript, pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/tools/duck-cooking-time-planner")({
+  // Static mode marker only; no guest count, weight, or other user inputs.
+  validateSearch: z.object({ confirmWeight: z.literal(true).optional().catch(undefined) }),
   head: () => ({
     ...pageMeta({
       title: "Duck Cooking-Time Planner | DeliciousDuck",
@@ -46,6 +52,7 @@ const FAQ = [
 ];
 
 function Page() {
+  const { confirmWeight } = Route.useSearch();
   return (
     <>
       <PageHeader
@@ -59,7 +66,26 @@ function Page() {
       />
 
       <section className="mx-auto max-w-6xl px-5 py-14 lg:px-8 lg:py-20">
-        <CookingTimePlanner />
+        <CookingTimePlanner
+          key={confirmWeight ? "confirm-weight" : "standalone"}
+          requireWeightConfirmation={confirmWeight === true}
+          afterResult={
+            <ModuleImpression
+              placement={MODULE_PLACEMENTS.wholeDuckPlannerReadiness}
+              moduleType="decision_fork"
+              destinationType="internal"
+            >
+              <ConversionPaths
+                sourcePath="/tools/duck-cooking-time-planner"
+                id="planner-readiness"
+                compact
+                eyebrow="Make the plan practical"
+                heading="What you need for this roast"
+                intro="The window above is only for one fully thawed, unstuffed 4–6 lb duck at 350°F. Check what you already have and fill only the gaps."
+              />
+            </ModuleImpression>
+          }
+        />
 
         <div className="mt-12">
           <ToolAssumptions

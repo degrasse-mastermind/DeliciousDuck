@@ -169,3 +169,28 @@ describe("rendered CTA wiring", () => {
     expect(source).not.toContain("trackAffiliateClick");
   });
 });
+
+describe("whole-duck conversion placement tracking", () => {
+  it("mirrors a registered internal action to both platforms, dedupes replay and never emits affiliate_click", async () => {
+    const gtag = vi.fn();
+    const { analytics } = await loadAnalytics("/learn/whole-duck-cooking-time", gtag);
+    const input = {
+      destination: "/gear/best-roasting-pan-for-duck",
+      intent: "equipment" as const,
+      placement: "whole_duck_timing_to_roasting_pan_guide",
+    };
+    analytics.trackConversionPathClick(input);
+    analytics.trackConversionPathClick(input);
+    const captures = sdk.capture.mock.calls.filter((call) => call[0] === "internal_conversion_click");
+    expect(captures).toHaveLength(1);
+    expect(captures[0]?.[1]).toEqual({
+      destination_slug: "best-roasting-pan-for-duck",
+      destination_path: input.destination,
+      intent: input.intent,
+      placement: input.placement,
+      source_path: "/learn/whole-duck-cooking-time",
+    });
+    expect(gtag.mock.calls.filter((call) => call[1] === "internal_conversion_click")).toHaveLength(1);
+    expect(affiliateCaptures()).toHaveLength(0);
+  });
+});

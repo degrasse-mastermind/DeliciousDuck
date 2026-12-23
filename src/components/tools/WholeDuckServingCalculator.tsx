@@ -1,25 +1,10 @@
 import { useMemo, useState } from "react";
 import { useCalculatorComplete } from "@/hooks/use-calculator-complete";
 
-type Appetite = "light" | "standard" | "hearty";
-
-const APPETITE: Record<Appetite, { label: string; cookedPerPerson: number; note: string }> = {
-  light: {
-    label: "Light",
-    cookedPerPerson: 140,
-    note: "Duck as one course among several, or served with plenty of sides.",
-  },
-  standard: {
-    label: "Standard",
-    cookedPerPerson: 200,
-    note: "Duck as the main event with two or three sides.",
-  },
-  hearty: {
-    label: "Hearty",
-    cookedPerPerson: 280,
-    note: "Big appetites, or duck served without substantial sides.",
-  },
-};
+import {
+  WHOLE_DUCK_APPETITES as APPETITE,
+  type WholeDuckAppetite as Appetite,
+} from "@/lib/whole-duck-serving-appetites";
 
 /**
  * Yield model, stated openly so readers can sanity-check it:

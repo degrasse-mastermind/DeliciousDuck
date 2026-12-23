@@ -1,8 +1,11 @@
 import { ToolAssumptions } from "@/components/tools/ToolAssumptions";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ModuleImpression } from "@/components/site/ModuleImpression";
+import { MODULE_PLACEMENTS } from "@/lib/impression-events";
 import { ConversionPaths } from "@/components/site/ConversionPaths";
 import { PageHeader } from "@/components/site/PageHeader";
 import { WholeDuckServingCalculator } from "@/components/tools/WholeDuckServingCalculator";
+import { wholeDuckAppetiteAssumptions } from "@/lib/whole-duck-serving-appetites";
 import { breadcrumbSchema, faqSchema, ldScript, pageMeta } from "@/lib/seo";
 import { ThanksgivingHubLink } from "@/components/site/ThanksgivingPlan";
 import { THANKSGIVING_INBOUND_PLACEMENTS } from "@/data/thanksgiving-hub";
@@ -66,11 +69,24 @@ function CalculatorPage() {
       <section className="mx-auto max-w-6xl px-5 py-14 lg:px-8 lg:py-20">
         <WholeDuckServingCalculator />
 
+        <ModuleImpression
+          placement={MODULE_PLACEMENTS.wholeDuckServingNextStep}
+          moduleType="decision_fork"
+          destinationType="internal"
+        >
+          <ConversionPaths
+            sourcePath="/tools/whole-duck-serving-calculator"
+            heading="From portion plan to roast plan"
+            eyebrow="Next step"
+            intro="Compare the available bird weights, then enter the actual weight of an individual bird in the planner for a supported oven-time estimate."
+          />
+        </ModuleImpression>
+
         <div className="mt-12">
           <ToolAssumptions
             items={[
             { label: "Edible cooked yield", value: "40% of raw whole-bird weight, accounting for bone, rendered fat, and moisture loss. A very fatty or very lean bird can move this by several points." },
-            { label: "Cooked meat per person", value: "Light 140 g, standard 180 g, hearty 240 g. These are appetite assumptions, not nutritional recommendations." },
+            { label: "Cooked meat per person", value: wholeDuckAppetiteAssumptions() },
             { label: "Bird weight", value: "Your entered raw, whole, oven-ready weight — before roasting and before any stuffing." },
             { label: "Not modelled", value: "Number of courses, side-dish volume, planned leftovers, or carving losses from an unfamiliar bird." },
             ]}
@@ -135,13 +151,6 @@ function CalculatorPage() {
           Cooking this for Thanksgiving? The bird count above is the first line of a longer
           schedule — ordering, thawing, a single-oven order of play and carving — set out in our
         </ThanksgivingHubLink>
-
-        <ConversionPaths
-          sourcePath="/tools/whole-duck-serving-calculator"
-          heading="Turning this weight into an order"
-          eyebrow="Next step"
-          intro="Sold weights come in steps, so check what suppliers actually ship."
-        />
       </section>
     </>
   );

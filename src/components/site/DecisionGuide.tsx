@@ -1,4 +1,6 @@
 import { Link } from "@tanstack/react-router";
+import { InlineConversionLink } from "@/components/site/ConversionPaths";
+import type { InlineConversionPlacement } from "@/data/conversion-paths";
 import { CalendarCheck, ClipboardCheck, Compass } from "lucide-react";
 import type { DecisionGuideMeta } from "@/data/decision-guides";
 
@@ -192,7 +194,7 @@ export function DecisionNextSteps({
 }: {
   heading?: string;
   intro?: string;
-  items: { to: string; label: string; why: string }[];
+  items: { to: string; label: string; why: string; placement?: InlineConversionPlacement }[];
 }) {
   return (
     <section
@@ -206,12 +208,21 @@ export function DecisionNextSteps({
       <ul className="mt-4 space-y-3">
         {items.map((item) => (
           <li key={item.to} className="border-t border-border pt-3 first:border-t-0 first:pt-0">
-            <Link
-              to={item.to}
-              className="font-display text-lg text-primary underline-offset-4 hover:underline"
-            >
-              {item.label}
-            </Link>
+            {item.placement ? (
+              <InlineConversionLink
+                placement={item.placement}
+                className="font-display text-lg text-primary underline-offset-4 hover:underline"
+              >
+                {item.label}
+              </InlineConversionLink>
+            ) : (
+              <Link
+                to={item.to}
+                className="font-display text-lg text-primary underline-offset-4 hover:underline"
+              >
+                {item.label}
+              </Link>
+            )}
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.why}</p>
           </li>
         ))}

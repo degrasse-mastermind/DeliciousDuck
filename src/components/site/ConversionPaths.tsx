@@ -1,7 +1,10 @@
 import { Link } from "@tanstack/react-router";
+import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import {
   conversionPathsForSource,
+  INLINE_CONVERSION_PATHS,
+  type InlineConversionPlacement,
   recipePlacementId,
   type ConversionIntent,
 } from "@/data/conversion-paths";
@@ -23,6 +26,32 @@ import { trackConversionPathClick } from "@/lib/analytics";
  * navigation.
  */
 
+/** Registered prose/decision link; identical click contract to the module links. */
+export function InlineConversionLink({
+  placement,
+  children,
+  className = "text-primary underline underline-offset-4",
+}: {
+  placement: InlineConversionPlacement;
+  children: ReactNode;
+  className?: string;
+}) {
+  const { destination, intent } = INLINE_CONVERSION_PATHS[placement];
+  const linkProps = {
+    "data-placement": placement,
+    onClick: () => trackConversionPathClick({ destination, intent, placement }),
+    className,
+  };
+  if (destination === "/gear/field-notes/wireless-probe-for-whole-duck") {
+    return (
+      <Link to="/gear/field-notes/$slug" params={{ slug: "wireless-probe-for-whole-duck" }} {...linkProps}>
+        {children}
+      </Link>
+    );
+  }
+  return <Link to={destination} {...linkProps}>{children}</Link>;
+}
+
 interface PathItem {
   placement: string;
   destination: string;
@@ -38,6 +67,11 @@ function PathList({ items }: { items: PathItem[] }) {
         <li key={item.placement}>
           <Link
             to={item.destination}
+            // Only this handoff requests a blank weight. The event below keeps
+            // the existing canonical destination and never carries user inputs.
+            {...(item.placement === "serving_calculator_to_cooking_time_planner"
+              ? { search: { confirmWeight: true } }
+              : {})}
             data-placement={item.placement}
             onClick={() =>
               trackConversionPathClick({
@@ -74,6 +108,7 @@ function PathNav({
   intro,
   items,
   className,
+  compact = false,
 }: {
   id: string;
   eyebrow: string;
@@ -81,12 +116,13 @@ function PathNav({
   intro?: string;
   items: PathItem[];
   className?: string;
+  compact?: boolean;
 }) {
   if (items.length === 0) return null;
   return (
     <nav
       aria-labelledby={id}
-      className={`mt-12 border-l-2 border-primary/40 pl-4 sm:pl-5 ${className ?? ""}`}
+      className={`${compact ? "mt-0" : "mt-12"} border-l-2 border-primary/40 pl-4 sm:pl-5 ${className ?? ""}`}
     >
       <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">{eyebrow}</p>
       <h2 id={id} className="mt-2 font-display text-xl text-foreground lg:text-2xl">
@@ -109,6 +145,7 @@ export function ConversionPaths({
   intro,
   className,
   omit,
+  compact = false,
 }: {
   sourcePath: string;
   id?: string;
@@ -116,6 +153,8 @@ export function ConversionPaths({
   heading?: string;
   intro?: string;
   className?: string;
+  /** Use directly below a result whose own layout already provides spacing. */
+  compact?: boolean;
   /**
    * Placement ids handled by a more specific module on the same page, so the
    * same destination is never offered twice.
@@ -139,6 +178,7 @@ export function ConversionPaths({
       heading={heading}
       {...(intro ? { intro } : {})}
       items={items}
+      compact={compact}
       {...(className ? { className } : {})}
     />
   );

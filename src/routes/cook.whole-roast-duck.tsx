@@ -1,5 +1,5 @@
 import { ReaderPurchaseOption } from "@/components/site/ReaderPurchaseOption";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import {
   ArticleShell,
   Callout,
@@ -17,7 +17,9 @@ import { guideByPath } from "@/data/guides";
 import { articleSchema, breadcrumbSchema, faqSchema, ldScript, pageMeta } from "@/lib/seo";
 import { NewsletterSignup } from "@/components/site/NewsletterSignup";
 import { DecisionNextSteps } from "@/components/site/DecisionGuide";
-import { ConversionPaths } from "@/components/site/ConversionPaths";
+import { ConversionPaths, InlineConversionLink } from "@/components/site/ConversionPaths";
+import { ModuleImpression } from "@/components/site/ModuleImpression";
+import { MODULE_PLACEMENTS } from "@/lib/impression-events";
 import { ThanksgivingHubLink } from "@/components/site/ThanksgivingPlan";
 import { THANKSGIVING_INBOUND_PLACEMENTS } from "@/data/thanksgiving-hub";
 
@@ -105,9 +107,9 @@ function WholeRoastDuckPage() {
         <p>
           Buy by weight, not by "serves four" labelling. A whole duck yields far less cooked meat
           per kilogram than chicken — plan portions with{" "}
-          <Link to="/tools/whole-duck-serving-calculator" className="text-primary underline underline-offset-4">
+          <InlineConversionLink placement="whole_roast_inline_serving">
             the serving calculator
-          </Link>{" "}
+          </InlineConversionLink>{" "}
           before you shop, since the honest yield surprises most first-timers.
         </p>
       </Section>
@@ -115,13 +117,13 @@ function WholeRoastDuckPage() {
       <Section id="sourcing" heading="Where the bird comes from">
         <p>
           If you do not have a local source, the{" "}
-          <a href="/buy/where-to-buy-duck-online" className="text-primary underline underline-offset-4">
+          <InlineConversionLink placement="whole_roast_inline_sourcing">
             guide to buying duck online
-          </a>{" "}
+          </InlineConversionLink>{" "}
           covers shipping, sizes and what to inspect on arrival, and{" "}
-          <a href="/learn/whole-duck-cooking-time" className="text-primary underline underline-offset-4">
+          <InlineConversionLink placement="whole_roast_inline_timing">
             whole duck cooking time
-          </a>{" "}
+          </InlineConversionLink>{" "}
           maps the weight you end up with to a realistic oven window.
         </p>
       </Section>
@@ -158,16 +160,16 @@ function WholeRoastDuckPage() {
           it will render — a whole duck can release 1–2 cups (240–475 ml) of fat over a roast,
           and an overflowing tray is a real fire risk in a hot oven. Vessel sizing, rack choice,
           and how to handle a hot pan of fat are covered in the{" "}
-          <Link to="/gear/best-roasting-pan-for-duck" className="text-primary underline underline-offset-4">
+          <InlineConversionLink placement="whole_roast_inline_roasting_pan">
             roasting pan guide
-          </Link>
+          </InlineConversionLink>
           .
         </p>
         <p>
           For a simple roast, use a steady 350°F (177°C). The{" "}
-          <Link to="/tools/duck-cooking-time-planner" className="text-primary underline underline-offset-4">
+          <InlineConversionLink placement="whole_roast_inline_planner">
             cooking-time planner
-          </Link>{" "}
+          </InlineConversionLink>{" "}
           estimates oven time for fully thawed, unstuffed, 4–6 lb ducks at that
           temperature. For the two-stage method below, start at 325°F (163°C) to
           render the fat, then raise the heat to crisp the skin. The 350°F timing
@@ -178,16 +180,23 @@ function WholeRoastDuckPage() {
           bird held back with tongs or a second pair of hands — so it doesn't smoke or spatter
           once it gets hot enough to shimmer.
         </p>
-        <ReaderPurchaseOption
-          placement="reader_roast_leave_in_probe"
-          note="A wired probe can track the roast while the oven is shut. Before serving, check the breast, thigh and wing separately with a thermometer; one leave-in reading is not enough."
-          label="Check the TP16 oven probe on Amazon"
-        />
+        <ModuleImpression
+          placement={MODULE_PLACEMENTS.wholeRoastProbe}
+          moduleType="commerce_cards"
+          destinationType="merchant"
+          intent="temperature_verification"
+        >
+          <ReaderPurchaseOption
+            placement="reader_roast_leave_in_probe"
+            note="A wired probe can track the roast while the oven is shut. Before serving, check the breast, thigh and wing separately with a thermometer; one leave-in reading is not enough."
+            label="Check the TP16 oven probe on Amazon"
+          />
+        </ModuleImpression>
         <p className="text-sm leading-relaxed text-muted-foreground">
           Choosing between a cable and a cordless probe?{" "}
-          <a href="/gear/field-notes/wireless-probe-for-whole-duck" className="text-primary underline underline-offset-4">
+          <InlineConversionLink placement="whole_roast_inline_probe_field_note">
             Read the wireless vs. wired decision before buying.
-          </a>
+          </InlineConversionLink>
         </p>
       </Section>
 
@@ -290,12 +299,18 @@ function WholeRoastDuckPage() {
         date, thaw days, one oven and a table waiting. The dated version is our
       </ThanksgivingHubLink>
 
-      <ConversionPaths
-        sourcePath="/cook/whole-roast-duck"
-        eyebrow="Before you order"
-        heading="Buying the bird for this roast"
-        intro="A whole duck of the right weight, and a pan that gives the fat somewhere to go."
-      />
+      <ModuleImpression
+        placement={MODULE_PLACEMENTS.wholeRoastBuying}
+        moduleType="decision_fork"
+        destinationType="internal"
+      >
+        <ConversionPaths
+          sourcePath="/cook/whole-roast-duck"
+          eyebrow="Before you order"
+          heading="Buying the bird for this roast"
+          intro="A whole duck of the right weight, and a pan that gives the fat somewhere to go."
+        />
+      </ModuleImpression>
 
       <FaqList items={FAQ} />
 
@@ -303,13 +318,19 @@ function WholeRoastDuckPage() {
         <NewsletterSignup id="field-guide" interest="whole-duck" />
       </div>
 
-      <DecisionNextSteps
-        intro="A whole-duck roast puts different demands on your kitchen than a breast does."
-        items={[
-          { to: "/gear/best-thermometer-for-duck", label: "Best thermometer for duck", why: "A long roast rewards continuous monitoring over opening the oven every twenty minutes." },
-          { to: "/buy/where-to-buy-duck-online", label: "Where to buy duck online", why: "Whole birds vary by breed, and breed changes fat yield and timing." },
-        ]}
-      />
+      <ModuleImpression
+        placement={MODULE_PLACEMENTS.wholeRoastDecision}
+        moduleType="decision_fork"
+        destinationType="internal"
+      >
+        <DecisionNextSteps
+          intro="A whole-duck roast puts different demands on your kitchen than a breast does."
+          items={[
+            { to: "/gear/best-thermometer-for-duck", placement: "whole_roast_decision_thermometer", label: "Best thermometer for duck", why: "A long roast rewards continuous monitoring over opening the oven every twenty minutes." },
+            { to: "/buy/where-to-buy-duck-online", placement: "whole_roast_decision_sourcing", label: "Where to buy duck online", why: "Whole birds vary by breed, and breed changes fat yield and timing." },
+          ]}
+        />
+      </ModuleImpression>
 
       <RelatedGuides paths={GUIDE.related} />
     </ArticleShell>

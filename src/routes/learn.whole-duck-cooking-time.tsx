@@ -1,6 +1,8 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { ArticleShell, DataTable, FaqList, Section } from "@/components/site/ArticleShell";
-import { ConversionPaths } from "@/components/site/ConversionPaths";
+import { ConversionPaths, InlineConversionLink } from "@/components/site/ConversionPaths";
+import { ModuleImpression } from "@/components/site/ModuleImpression";
+import { MODULE_PLACEMENTS } from "@/lib/impression-events";
 import { RelatedGuides } from "@/components/site/RelatedGuides";
 import { guideByPath } from "@/data/guides";
 import { articleSchema, breadcrumbSchema, faqSchema, ldScript, pageMeta } from "@/lib/seo";
@@ -76,13 +78,13 @@ function WholeDuckCookingTimePage() {
         </p>
         <p>
           Use{" "}
-          <Link to="/tools/duck-cooking-time-planner" className="text-primary underline underline-offset-4">
+          <InlineConversionLink placement="whole_duck_timing_inline_planner">
             the duck cooking-time planner
-          </Link>{" "}
+          </InlineConversionLink>{" "}
           to generate a starting estimate for a bird within the 4–6 lb range, and{" "}
-          <Link to="/tools/whole-duck-serving-calculator" className="text-primary underline underline-offset-4">
+          <InlineConversionLink placement="whole_duck_timing_inline_serving">
             the serving calculator
-          </Link>{" "}
+          </InlineConversionLink>{" "}
           to work out how large a bird you need in the first place.
         </p>
       </Section>
@@ -112,15 +114,24 @@ function WholeDuckCookingTimePage() {
           thickest part of the breast, avoiding bone. All three must reach at least
           165°F (74°C). If any spot is below that, keep roasting and recheck.
         </p>
+        <ModuleImpression
+          placement={MODULE_PLACEMENTS.wholeDuckTimingReadiness}
+          moduleType="decision_fork"
+          destinationType="internal"
+        >
+          <ConversionPaths
+            sourcePath="/learn/whole-duck-cooking-time"
+            id="roast-readiness"
+            eyebrow="Before you roast"
+            heading="Whole-duck readiness checklist"
+            intro="Check the bird, pan and thermometer before you start. Use equipment you already own if it meets the requirements."
+          />
+        </ModuleImpression>
         <p>
-          Use a deep roasting pan and a rack. See the{" "}
-          <Link to="/gear/best-roasting-pan-for-duck" className="text-primary underline underline-offset-4">
-            roasting pan guide
-          </Link>{" "}
-          for sizing and the{" "}
-          <Link to="/cook/whole-roast-duck" className="text-primary underline underline-offset-4">
+          See the{" "}
+          <InlineConversionLink placement="whole_duck_timing_inline_roast_method">
             whole roast duck guide
-          </Link>{" "}
+          </InlineConversionLink>{" "}
           for preparation and thermometer placement.
         </p>
       </Section>
@@ -159,12 +170,6 @@ function WholeDuckCookingTimePage() {
       </Section>
 
       <FaqList items={FAQ} />
-
-      <ConversionPaths
-        sourcePath="/learn/whole-duck-cooking-time"
-        eyebrow="Verify the finish"
-        intro="These ranges plan the roast; three thermometer readings confirm the finish."
-      />
 
       <RelatedGuides paths={GUIDE.related} />
     </ArticleShell>

@@ -36,7 +36,7 @@ export const CONVERSION_INTENTS = [
 
 export type ConversionIntent = (typeof CONVERSION_INTENTS)[number];
 
-export type ConversionDirection = "cornerstone_to_commercial" | "commercial_to_editorial";
+export type ConversionDirection = "cornerstone_to_commercial" | "commercial_to_editorial" | "editorial_to_editorial";
 
 export interface ConversionPath {
   /** Stable, descriptive placement id. Also the analytics `placement`. */
@@ -108,6 +108,24 @@ export const CONVERSION_PATHS: ConversionPath[] = [
     anchor: "What to look for in a knife for scoring duck",
     reason:
       "Tip control through a cold fat cap is a blade-geometry problem before it is a technique problem.",
+  },
+  {
+    placement: "whole_duck_timing_to_sourcing_guide",
+    sourcePath: "/learn/whole-duck-cooking-time",
+    destination: "/buy/where-to-buy-duck-online",
+    intent: "sourcing",
+    direction: "cornerstone_to_commercial",
+    anchor: "Find a whole duck of the right weight",
+    reason: "If you still need the bird, compare sellers and leave enough time for delivery and refrigerator thawing.",
+  },
+  {
+    placement: "whole_duck_timing_to_roasting_pan_guide",
+    sourcePath: "/learn/whole-duck-cooking-time",
+    destination: "/gear/best-roasting-pan-for-duck",
+    intent: "equipment",
+    direction: "cornerstone_to_commercial",
+    anchor: "Check your roasting pan and rack",
+    reason: "Use a deep pan and a stable rack you already own if they fit the bird and oven.",
   },
   {
     placement: "whole_duck_timing_to_thermometer_guide",
@@ -331,6 +349,45 @@ export const CONVERSION_PATHS: ConversionPath[] = [
       "Sold weights come in steps, so it helps to know which suppliers carry which sizes before you order.",
   },
 
+  {
+    placement: "serving_calculator_to_cooking_time_planner",
+    sourcePath: "/tools/whole-duck-serving-calculator",
+    destination: "/tools/duck-cooking-time-planner",
+    intent: "technique_validation",
+    direction: "editorial_to_editorial",
+    anchor: "Plan the roasting time for your bird",
+    reason: "Enter the actual weight of one fully thawed, unstuffed 4–6 lb duck at 350°F. Weight is not carried over. Do not enter the combined weight of multiple birds; the planner does not model a crowded oven.",
+  },
+
+  /* --- timing planner -> roast readiness --------------------------- */
+  {
+    placement: "whole_duck_planner_to_sourcing_guide",
+    sourcePath: "/tools/duck-cooking-time-planner",
+    destination: "/buy/where-to-buy-duck-online",
+    intent: "sourcing",
+    direction: "cornerstone_to_commercial",
+    anchor: "Find a whole duck of the right weight",
+    reason: "If you haven't bought the bird, check the seller's available weights and allow time to thaw it in the refrigerator.",
+  },
+  {
+    placement: "whole_duck_planner_to_roasting_pan_guide",
+    sourcePath: "/tools/duck-cooking-time-planner",
+    destination: "/gear/best-roasting-pan-for-duck",
+    intent: "equipment",
+    direction: "cornerstone_to_commercial",
+    anchor: "Check your roasting pan and rack",
+    reason: "Use what you already own if the bird and rack fit comfortably and the pan has room for rendered fat.",
+  },
+  {
+    placement: "whole_duck_planner_to_thermometer_guide",
+    sourcePath: "/tools/duck-cooking-time-planner",
+    destination: "/gear/best-thermometer-for-duck",
+    intent: "temperature_verification",
+    direction: "cornerstone_to_commercial",
+    anchor: "Choose a thermometer for the safety checks",
+    reason: "Use a reliable food thermometer to confirm at least 165°F (74°C) in the thigh, wing and breast before removing the bird.",
+  },
+
   /* --- commercial -> editorial ------------------------------------ */
   {
     placement: "thermometer_guide_to_whole_duck_timing",
@@ -526,6 +583,71 @@ export const CONVERSION_PATHS: ConversionPath[] = [
   },
 ];
 
+/**
+ * Existing inline editorial links, instrumented separately from the compact
+ * conversion modules. Distinct placements distinguish a prose link from a
+ * later decision module without changing historical module IDs.
+ */
+export const INLINE_CONVERSION_PATHS = {
+  whole_duck_timing_inline_planner: {
+    sourcePath: "/learn/whole-duck-cooking-time",
+    destination: "/tools/duck-cooking-time-planner",
+    intent: "technique_validation",
+  },
+  whole_duck_timing_inline_serving: {
+    sourcePath: "/learn/whole-duck-cooking-time",
+    destination: "/tools/whole-duck-serving-calculator",
+    intent: "technique_validation",
+  },
+  whole_duck_timing_inline_roast_method: {
+    sourcePath: "/learn/whole-duck-cooking-time",
+    destination: "/cook/whole-roast-duck",
+    intent: "technique_validation",
+  },
+  whole_roast_inline_serving: {
+    sourcePath: "/cook/whole-roast-duck",
+    destination: "/tools/whole-duck-serving-calculator",
+    intent: "technique_validation",
+  },
+  whole_roast_inline_sourcing: {
+    sourcePath: "/cook/whole-roast-duck",
+    destination: "/buy/where-to-buy-duck-online",
+    intent: "sourcing",
+  },
+  whole_roast_inline_timing: {
+    sourcePath: "/cook/whole-roast-duck",
+    destination: "/learn/whole-duck-cooking-time",
+    intent: "technique_validation",
+  },
+  whole_roast_inline_roasting_pan: {
+    sourcePath: "/cook/whole-roast-duck",
+    destination: "/gear/best-roasting-pan-for-duck",
+    intent: "equipment",
+  },
+  whole_roast_inline_planner: {
+    sourcePath: "/cook/whole-roast-duck",
+    destination: "/tools/duck-cooking-time-planner",
+    intent: "technique_validation",
+  },
+  whole_roast_inline_probe_field_note: {
+    sourcePath: "/cook/whole-roast-duck",
+    destination: "/gear/field-notes/wireless-probe-for-whole-duck",
+    intent: "temperature_verification",
+  },
+  whole_roast_decision_thermometer: {
+    sourcePath: "/cook/whole-roast-duck",
+    destination: "/gear/best-thermometer-for-duck",
+    intent: "temperature_verification",
+  },
+  whole_roast_decision_sourcing: {
+    sourcePath: "/cook/whole-roast-duck",
+    destination: "/buy/where-to-buy-duck-online",
+    intent: "sourcing",
+  },
+} as const satisfies Record<string, Pick<ConversionPath, "sourcePath" | "destination" | "intent">>;
+
+export type InlineConversionPlacement = keyof typeof INLINE_CONVERSION_PATHS;
+
 /** Slug-safe token: lowercase, `_`-separated, no punctuation. */
 function idToken(value: string): string {
   return value
@@ -596,6 +718,7 @@ export function recipeConversionPlacements(
 export function allConversionPlacementIds(): string[] {
   return [
     ...CONVERSION_PATHS.map((p) => p.placement),
+    ...Object.keys(INLINE_CONVERSION_PATHS),
     ...RECIPE_CONVERSION_SLUGS.flatMap((slug) => {
       const content = RECIPE_CONTENT[slug];
       if (!content) return [];
