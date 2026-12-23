@@ -168,7 +168,7 @@ export const THANKSGIVING_PLAN: ThanksgivingPlanStep[] = [
     stage: "serve",
     when: "Made ahead, re-crisped at the end",
     task: "Use the fat you poured off",
-    why: "Roast the potatoes in duck fat earlier in the day, then give them ten to twelve minutes uncovered while the duck rests.",
+    why: "Fully roast the potatoes, then refrigerate in a shallow container within two hours (one hour above 90°F). Re-crisp uncovered and reheat to 165°F while the duck rests; allow more time if needed.",
     to: "/recipes/duck-fat-roasted-potatoes",
     linkLabel: "Duck fat roasted potatoes",
     intent: "technique_validation",
@@ -327,7 +327,7 @@ export const THANKSGIVING_CHECKLIST: ThanksgivingChecklistGroup[] = [
     items: [
       "Duck moved from freezer to refrigerator, covered, on a tray",
       "Make-ahead sauce base cooked and refrigerated",
-      "Make-ahead sides prepared, including potatoes part-roasted in duck fat if you have it",
+      "Make-ahead potatoes fully cooked and refrigerated in a shallow container within two hours (one hour above 90°F)",
     ],
   },
   {
@@ -342,7 +342,7 @@ export const THANKSGIVING_CHECKLIST: ThanksgivingChecklistGroup[] = [
     items: [
       "Duck goes in at the scheduled time; fat poured off into a heatproof jar as it collects",
       "Thigh, wing and breast each reach at least 165°F (73.9°C), avoiding bone, before the bird comes out",
-      "Bird rests while the potatoes re-crisp uncovered",
+      "While the duck rests, re-crisp potatoes uncovered and reheat to 165°F; allow more time if needed",
       "Carve after the rest: legs off at the joint first, then the breasts, then sliced",
     ],
   },
