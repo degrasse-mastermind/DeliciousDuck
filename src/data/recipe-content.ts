@@ -1104,7 +1104,7 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
     intro:
       "A whole duck asks you to solve two problems at once: legs that want a long cook and a breast that does not. The two-stage roast — a long, low fat-rendering phase followed by a short, hot browning phase — is the most reliable way to get both right in a domestic oven.",
     answerFirst:
-      "Roast a whole duck in two stages: 60\u201390 minutes at 300\u2013325\u00b0F (150\u2013165\u00b0C) breast-side up to render the fat, pouring it off as it collects, then a short blast at high heat to crisp the skin. Before taking the bird out, confirm at least 165\u00b0F (73.9\u00b0C) in the innermost thigh and wing and the thickest part of the breast, avoiding bone. The legs can be more tender at 175\u2013185\u00b0F (79\u201385\u00b0C); that is an optional texture target. Dry the skin uncovered in the fridge overnight and keep the bird on a rack so it never sits in its own fat.",
+      "Roast a whole duck in two stages: 60\u201390 minutes at 325\u00b0F (163\u00b0C) breast-side up to render the fat, pouring it off as it collects, then a short blast at high heat to crisp the skin. Before taking the bird out, confirm at least 165\u00b0F (73.9\u00b0C) in the innermost thigh and wing and the thickest part of the breast, avoiding bone. The legs can be more tender at 175\u2013185\u00b0F (79\u201385\u00b0C); that is an optional texture target. Dry the skin uncovered in the fridge overnight and keep the bird on a rack so it never sits in its own fat.",
     confidence: {
       cut: "Whole duck, typically 2–2.7 kg (4.5–6 lb)",
       biggestRisk: "Roasting hot the whole way, which dries the breast before the legs are tender",
@@ -1117,7 +1117,7 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
       {
         heading: "For the bird",
         items: [
-          "1 whole duck, 2–2.7 kg (4.5–6 lb), giblets removed",
+          "1 fully thawed whole duck, 2–2.7 kg (4.5–6 lb), giblets removed",
           "2 tsp fine sea salt",
           "1 tsp cracked black pepper",
           "1 lemon or orange, halved",
@@ -1126,7 +1126,7 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
         ],
       },
       {
-        heading: "Optional glaze, last 20 minutes",
+        heading: "Optional glaze, last 10–15 minutes",
         items: [
           "2 tbsp honey or maple syrup",
           "1 tbsp soy sauce or cider vinegar",
@@ -1159,7 +1159,7 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
       },
       {
         heading: "Work out timing and quantity",
-        body: "Use the cooking-time planner for a weight-based range, and the serving calculator if you are buying for a crowd.",
+        body: "The cooking-time planner estimates a steady 350°F roast for a fully thawed, unstuffed 4–6 lb duck; that estimate does not apply to this two-stage method. Use the serving calculator if buying for a crowd. Allow extra time and confirm doneness with a thermometer.",
       },
     ],
     steps: [
@@ -1169,7 +1169,7 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
       },
       {
         title: "Stage one: render low, breast-side up",
-        body: "Roast at 300–325°F (150–165°C) for roughly 60–90 minutes depending on weight. Fat should collect steadily in the tin.",
+        body: "Roast at 325°F (163°C) for roughly 60–90 minutes depending on weight. Fat should collect steadily in the tin.",
         watchFor:
           "Pour off accumulated fat every 30 minutes — a deep pool spits and steams the underside.",
       },
@@ -1179,7 +1179,7 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
       },
       {
         title: "Stage two: brown hot and fast",
-        body: "Raise the oven to 425–450°F (220–230°C) for 15–25 minutes until the skin is deep mahogany and tight. If you are glazing, brush in the last 10–15 minutes only — sugar burns quickly at this heat. Before taking the bird out, check the innermost thigh and wing and the thickest part of the breast, avoiding bone. Keep cooking if any reading is below 165°F (73.9°C).",
+        body: "Raise the oven to 425–450°F (220–230°C) for 15–25 minutes until the skin is deep mahogany and tight. If you are glazing, brush in the last 10–15 minutes only — sugar burns quickly at this heat. Before taking the bird out, check the innermost thigh and wing and the thickest part of the breast, avoiding bone. Keep cooking if any reading is below 165°F (73.9°C). If the skin is browning too quickly, lower the oven to 325°F (163°C) and continue cooking until all three readings reach the minimum.",
         watchFor:
           "Watch continuously in this stage; the gap between burnished and burnt is a few minutes.",
       },
@@ -1249,11 +1249,11 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
     faq: [
       {
         q: "How long does a whole duck take to roast?",
-        a: "Broadly 2–2.5 hours for a 2–2.7 kg (4.5–6 lb) bird using the two-stage method, but weight, oven accuracy and starting temperature all shift it. Use the cooking-time planner for a range and confirm with a thermometer.",
+        a: "Broadly 2–2.5 hours for a 2–2.7 kg (4.5–6 lb) bird using the two-stage method, but weight, oven accuracy and starting temperature all shift it. The steady 350°F planner is for a different method. Treat this recipe’s timing as an estimate and confirm doneness with a thermometer.",
       },
       {
         q: "What is the best way to cook a whole duck?",
-        a: "Two stages in a domestic oven: a long, low phase at 300–325°F (150–165°C) that renders the fat cap, then a short blast at high heat that crisps the skin. Cooking hot the whole way dries the breast before the legs are tender, and cooking low the whole way leaves the skin soft.",
+        a: "Two stages in a domestic oven: a long, low phase at 325°F (163°C) that renders the fat cap, then a short blast at high heat that crisps the skin. Cooking hot the whole way dries the breast before the legs are tender, and cooking low the whole way leaves the skin soft.",
       },
       {
         q: "How do I prepare a whole duck before roasting?",
@@ -1294,7 +1294,7 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
       },
     ],
     linksInModuleOnly: true,
-    sourceIds: ["usdaPoultryTemp", "usdaPoultryPrep"],
+    sourceIds: ["usdaPoultryTemp", "usdaPoultryPrep", "federalPoultryRoastingChart"],
   },
 
   "smoked-duck-with-plum-sauce": {
@@ -1478,7 +1478,7 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
       cut: "Whole duck, 2–2.7 kg (4.5–6 lb)",
       biggestRisk: "A sauce that turns into marmalade — too much sugar, not enough acid",
       essentialTechnique: "Low render, hot finish, gastrique built on the drippings",
-      targetResult: "Thigh at 175–185°F (79–85°C), mahogany skin, a sauce that coats a spoon",
+      targetResult: "Thigh, wing and breast at least 165°F (73.9°C); optional leg tenderness at 175–185°F (79–85°C); mahogany skin and a sauce that coats a spoon",
       essentialTool: "An instant-read thermometer and a heavy saucepan",
       saveAfterwards:
         "Rendered fat for potatoes, carcass for stock, orange zest strips for the sauce",
@@ -1487,7 +1487,7 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
       {
         heading: "For the duck",
         items: [
-          "1 whole duck, 2–2.7 kg (4.5–6 lb), giblets removed and reserved",
+          "1 fully thawed whole duck, 2–2.7 kg (4.5–6 lb), giblets removed and reserved",
           "2 tsp fine sea salt",
           "1 tsp cracked black pepper",
           "1 orange, halved, plus 2 bay leaves for the cavity",
@@ -1515,7 +1515,7 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
     equipment: [
       {
         label: "Instant-read thermometer",
-        why: "The legs and the breast finish 40°F apart on the same bird. A probe is the only way to know which one is holding you up.",
+        why: "Check the innermost thigh and wing and the thickest breast separately, avoiding bone. All three must be at least 165°F (73.9°C) before resting.",
         to: "/gear/best-thermometer-for-duck",
         linkLabel: "Thermometer buying guide",
       },
@@ -1545,7 +1545,7 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
       },
       {
         heading: "Plan the timing",
-        body: "Work out the roast window from the bird's weight before you start, and decide how much duck you actually need if you are buying for a table.",
+        body: "The cooking-time planner estimates a steady 350°F roast for a fully thawed, unstuffed 4–6 lb duck; that estimate does not apply to this two-stage method. Use the serving calculator to plan the quantity, allow extra time, and confirm doneness with a thermometer.",
       },
     ],
     steps: [
@@ -1555,7 +1555,7 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
       },
       {
         title: "Stage one: render low, breast-side up",
-        body: "Roast at 300–325°F (150–165°C) for roughly 60–90 minutes depending on weight, on a rack over a tin. Fat should collect steadily rather than spit.",
+        body: "Roast at 325°F (163°C) for roughly 60–90 minutes depending on weight, on a rack over a tin. Fat should collect steadily rather than spit.",
         watchFor:
           "Pour the fat off into a heatproof bowl every 30 minutes. A deep pool in the tin smokes later and steams the underside now.",
       },
@@ -1567,11 +1567,11 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
       },
       {
         title: "Check the legs before you brown",
-        body: "Probe the thickest part of a thigh, avoiding bone. The legs should be heading for 175–185°F (79–85°C), where the connective tissue has broken down and the meat gives easily. If they are lagging, extend the low stage rather than rushing the hot one.",
+        body: "Probe the innermost thigh, avoiding bone, to check progress. The legs may become more tender at 175–185°F (79–85°C), an optional texture target. If they are lagging, extend the 325°F stage rather than rushing the hot one. Confirm all three safety readings after browning.",
       },
       {
         title: "Stage two: brown hot and fast",
-        body: "Raise the oven to 425–450°F (220–230°C) for 15–25 minutes until the skin is deep mahogany and tight. Do not brush the sauce on the bird — the sugar in it will burn at this heat and you will lose both the skin and the sauce.",
+        body: "Raise the oven to 425–450°F (220–230°C) for 15–25 minutes until the skin is deep mahogany and tight. Do not brush the sauce on the bird — the sugar in it will burn at this heat and you will lose both the skin and the sauce. Before taking the bird out, check the innermost thigh and wing and the thickest part of the breast, avoiding bone. Keep cooking if any reading is below 165°F (73.9°C). If the skin browns too quickly, lower the oven to 325°F (163°C) and continue until all three readings reach the minimum.",
         watchFor:
           "Stay in the kitchen. The gap between burnished and bitter is a few minutes at this temperature.",
       },
@@ -1590,11 +1590,10 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
       caption: "Target temperatures and stages",
       columns: ["Stage or part", "Target", "Why"],
       rows: [
-        ["Low render", "300–325°F (150–165°C), 60–90 min", "Fat melts out before the skin sets"],
+        ["Low render", "325°F (163°C), 60–90 min", "Fat melts out before the skin sets"],
         ["Hot finish", "425–450°F (220–230°C), 15–25 min", "Skin tightens and browns"],
-        ["Thigh / leg", "175–185°F (79–85°C)", "Connective tissue breaks down; the meat gives"],
-        ["Breast (culinary)", "135–145°F (57–63°C)", "Juicy; commonly served slightly pink"],
-        ["USDA recommendation", "165°F (73.9°C) throughout", "Food-safety minimum for all poultry"],
+        ["Thigh / leg (optional texture target)", "175–185°F (79–85°C)", "Connective tissue breaks down; the meat gives"],
+        ["USDA whole-duck minimum", "165°F (73.9°C) or higher in all three spots", "Check the innermost thigh and wing and the thickest part of the breast, avoiding bone"],
         ["Rest", "15–20 minutes", "Juices redistribute; several degrees of carryover"],
       ],
     },
@@ -1626,7 +1625,7 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
         cause: "The roast ran too hot, so the breast overshot while the legs caught up.",
         fixNow: "Slice the breast thin and serve it generously sauced.",
         prevent:
-          "Keep the low stage low, shield the breast with foil if it runs ahead, and probe both parts.",
+          "Keep the first stage at 325°F (163°C), shield the breast with foil if it runs ahead, and confirm all three safety readings.",
       },
     ],
     leftovers: [
@@ -1691,7 +1690,7 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
         linkLabel: "Where to buy duck online",
       },
     ],
-    sourceIds: ["usdaPoultryTemp", "usdaPoultryPrep"],
+    sourceIds: ["usdaPoultryTemp", "usdaPoultryPrep", "federalPoultryRoastingChart"],
   },
 
   "duck-fat-roasted-potatoes": {
