@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useCalculatorComplete } from "@/hooks/use-calculator-complete";
 
 import { wholeDuckRoastPlan, type RoastWeightUnit as Unit } from "@/lib/whole-duck-roast-plan";
@@ -9,9 +9,15 @@ function fmtMinutes(total: number) {
   return `${h} h ${m ? `${m} min` : ""}`.trim();
 }
 
-export function CookingTimePlanner() {
-  const [unit, setUnit] = useState<Unit>("lb");
-  const [weightInput, setWeightInput] = useState("5");
+export function CookingTimePlanner({
+  afterResult,
+  requireWeightConfirmation = false,
+}: {
+  afterResult?: ReactNode;
+  requireWeightConfirmation?: boolean;
+}) {
+  const [unit, setUnit] = useState<Unit>(requireWeightConfirmation ? "kg" : "lb");
+  const [weightInput, setWeightInput] = useState(requireWeightConfirmation ? "" : "5");
   const [startTime, setStartTime] = useState("18:00");
 
   const parsedWeight = Number(weightInput);
@@ -45,9 +51,16 @@ export function CookingTimePlanner() {
           >
             Whole-duck weight
           </label>
+          {requireWeightConfirmation && (
+            <p id="weight-confirmation" className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              Enter the actual weight of one duck. Your serving estimate is not carried over.
+              Do not enter the combined weight of multiple birds.
+            </p>
+          )}
           <div className="mt-2 flex gap-2">
             <input
               id="weight"
+              aria-describedby={requireWeightConfirmation ? "weight-confirmation" : undefined}
               type="number"
               min={0.1}
               step="any"
@@ -81,7 +94,7 @@ export function CookingTimePlanner() {
               ))}
             </div>
           </div>
-          {!validWeight && (
+          {!validWeight && (!requireWeightConfirmation || weightInput !== "") && (
             <p className="mt-2 text-xs text-destructive">Enter a weight greater than zero.</p>
           )}
         </div>
@@ -136,10 +149,14 @@ export function CookingTimePlanner() {
           </>
         ) : (
           <p className="mt-4 text-sm text-forest-foreground/80">
+            {requireWeightConfirmation && weightInput === "" && (
+              <>Enter the actual weight of one bird to see its estimated oven time.{" "}</>
+            )}
             This chart covers whole ducks from 4 to 6 lb (about 1.81 to 2.72 kg). No time is estimated for other weights.
           </p>
         )}
       </div>
+      {result && afterResult && <div className="lg:col-span-2">{afterResult}</div>}
     </div>
   );
 }

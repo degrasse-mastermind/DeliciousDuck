@@ -39,13 +39,13 @@ export function Header() {
       }}
       className="sticky top-0 z-50 border-b border-border/80 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80"
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-5 lg:h-20 lg:gap-4 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-3 min-[420px]:px-5 lg:h-20 lg:gap-4 lg:px-8">
         <Link
           to="/"
           className="mr-auto min-w-0 shrink rounded-sm [&_svg]:max-w-full lg:shrink-0"
           aria-label="DeliciousDuck home"
         >
-          <Wordmark />
+          <Wordmark compact />
         </Link>
 
         <nav aria-label="Primary" className="hidden lg:block">
@@ -96,7 +96,7 @@ export function Header() {
           hash="starter-guide"
           onClick={() => setOpen(false)}
           data-mobile-guide-cta
-          className={`shrink-0 ${CTA.primaryCompact} lg:hidden`}
+          className={`shrink-0 ${CTA.primaryCompact} max-[379px]:w-20 max-[379px]:px-2 max-[379px]:text-center max-[379px]:leading-tight lg:hidden`}
         >
           Free Playbook
         </Link>
