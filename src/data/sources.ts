@@ -71,6 +71,14 @@ export const SOURCES: Record<string, SourceRef> = {
     checked: "2026-08",
   },
 
+  federalPoultryRoastingChart: {
+    id: "federalPoultryRoastingChart",
+    label: "Meat and Poultry Roasting Charts",
+    publisher: "FoodSafety.gov",
+    url: "https://www.foodsafety.gov/food-safety-charts/meat-poultry-charts",
+    note: "Roast poultry at 325°F or higher; whole-duck timing is given for unstuffed 4–6 lb birds at 350°F. Check the three internal temperature locations for at least 165°F.",
+    checked: "2026-12-23",
+  },
   usdaPoultryTemp: {
     id: "usdaPoultryTemp",
     label: "Safe Minimum Internal Temperature Chart",
