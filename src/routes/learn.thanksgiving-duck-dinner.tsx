@@ -58,7 +58,7 @@ const FAQ = [
   },
   {
     q: "How do I handle all the rendered fat?",
-    a: "Pour it off as it collects rather than letting the bird sit in it, and keep it. Strained into a clean jar and refrigerated, it is the best roasting fat in your kitchen. For the holiday itself, roast the potatoes in duck fat earlier in the day — saved fat from an earlier bird, or a jar bought for the purpose — and re-crisp them uncovered while the duck rests. Fresh potatoes take most of an hour and will not cook in a 20-minute rest.",
+    a: "Pour it off as it collects rather than letting the bird sit in it, and keep it. Strained into a clean jar and refrigerated, it is the best roasting fat in your kitchen. For the holiday itself, use saved or store-bought duck fat to roast the potatoes until fully cooked. Refrigerate in a shallow container within two hours, or one hour above 90°F. Re-crisp uncovered and reheat to 165°F while the duck rests; give the potatoes more time if needed. Fresh potatoes take most of an hour and will not cook in a 20-minute rest.",
   },
   {
     q: "How long can Thanksgiving duck sit out, and how long do leftovers keep?",
@@ -201,13 +201,13 @@ function Page() {
           rows={[
             [
               "Morning",
-              "Potatoes: parboiled, then roasted in duck fat until nearly done",
-              "Bird stays covered in the refrigerator; prep vegetables and make the sauce base",
+              "Potatoes: parboil, then roast in duck fat until fully cooked",
+              "Refrigerate cooked potatoes in a shallow container within two hours, or one hour above 90°F; keep the duck refrigerated",
             ],
             [
               "Mid-afternoon",
               "Anything else that bakes hot and holds",
-              "Set the table, chill the drinks, pull the potatoes out and leave them on their tray",
+              "Set the table and chill the drinks; leave the potatoes in the refrigerator until reheating",
             ],
             [
               "Two to three hours out",
@@ -221,7 +221,7 @@ function Page() {
             ],
             [
               "Rest, 20 minutes",
-              "Potatoes back in, uncovered, for 10 to 12 minutes to re-crisp",
+              "Re-crisp the refrigerated potatoes uncovered and reheat to 165°F; allow more time if needed",
               "Carve at the end of the rest, not the start",
             ],
           ]}
@@ -229,8 +229,10 @@ function Page() {
         <Callout label="The one honest catch about the potatoes">
           <p>
             Potatoes roasted in duck fat need most of an hour, so they cannot be started from raw
-            during a 20-minute rest. Roast them earlier in the day and re-crisp them uncovered while
-            the bird rests — that reheating window is the recipe's own. Doing it that way means using
+            during a 20-minute rest. Roast them until fully cooked, then refrigerate promptly in a
+            shallow container: within two hours, or one hour above 90°F. During the duck’s rest,
+            re-crisp them uncovered and check that they reach 165°F with a food thermometer.
+            Use 10 to 12 minutes as a starting estimate, not a cutoff. Doing it that way means using
             fat you saved from an earlier bird or a jar you bought, because <em>this</em> bird's fat
             only appears once it is in the oven. If you would rather use the fat from the duck in
             front of you, the honest options are to serve the potatoes fifteen or twenty minutes
