@@ -81,7 +81,7 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
       cut: "Whole Pekin duck, 2–2.5 kg (4.5–5.5 lb)",
       biggestRisk: "Rushing the drying stage — damp skin steams instead of lacquering",
       essentialTechnique: "Boiling-water scald, then 12–24 hours uncovered in the fridge",
-      targetResult: "Glassy mahogany skin; thigh meat fully tender at 175–185°F (79–85°C)",
+      targetResult: "Glassy mahogany skin; thigh, wing and breast at least 165°F (73.9°C); optional thigh tenderness at 175–185°F (79–85°C)",
       essentialTool: "A wire rack set over a deep roasting tray",
       saveAfterwards: "The rendered fat in the tray, and the carcass for broth",
     },
@@ -110,13 +110,13 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
     equipment: [
       {
         label: "Deep roasting tray and wire rack",
-        why: "The duck has to sit clear of its own rendering fat for the whole roast, and a domestic tray needs the depth to hold it.",
+        why: "Use a stable oven-rated rack and deep oven-rated roasting tray with ample room for the rendered fat. Avoid an overflowing or shallow tray; hot fat can ignite.",
         to: "/gear/best-roasting-pan-for-duck",
         linkLabel: "Roasting pan buying guide",
       },
       {
         label: "Instant-read thermometer",
-        why: "Whole-bird timings vary with weight and oven. Thigh temperature is the only reliable signal that the legs are done.",
+        why: "Whole-bird timings vary. Check the innermost thigh and wing and the thickest part of the breast, avoiding bone. All must reach at least 165°F before the duck comes out to rest.",
         to: "/gear/best-thermometer-for-duck",
         linkLabel: "Thermometer buying guide",
       },
@@ -142,27 +142,27 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
       },
       {
         title: "Roast hot to set the skin",
-        body: "Heat the oven to 425°F (220°C) convection off. Roast the duck breast-up on the rack for 25 minutes, until the skin is tightening and colouring at the edges.",
+        body: "Heat the oven to 425°F (220°C) convection off. Roast the duck breast-up on a rack over a deep, stable, oven-rated tray for about 25 minutes. Stay nearby; if fat begins to smoke, turn off the oven. Never add water to hot fat or carry a smoking tray.",
         watchFor:
-          "A little smoke from fat hitting the tray is normal. If it is more than a little, add a cup of water to the tray.",
+          "If you suspect an oven fire, switch off the oven if safe, keep the door closed, get everyone out and call 911. Do not move the tray or add water.",
       },
       {
         title: "Drop the heat and render",
-        body: "Reduce to 325°F (165°C) and continue for 60–75 minutes, pouring the fat out of the tray twice along the way. This is where the fat cap leaves and the legs turn tender.",
+        body: "Reduce to 325°F (163°C) and continue for roughly 60–75 minutes. Keep the bird above the rendered fat in a sufficiently deep tray, and do not let it overflow. Do not pour hot fat from the tray during roasting.",
         watchFor:
           "If the breast skin is racing ahead of the legs, tent the breast loosely with foil.",
       },
       {
         title: "Finish hot for lacquer",
-        body: "Raise the heat back to 425°F (220°C) for a final 10–15 minutes to bring the skin to a deep, even mahogany with a glassy surface.",
+        body: "If the tray is not smoking or overflowing, raise the heat back to 425°F (220°C) for about 10–15 minutes to lacquer the skin. Watch closely; reduce to 325°F (163°C) if the glaze browns too quickly and continue to the measured temperature check.",
         watchFor:
           "The sugars in the glaze can go from mahogany to bitter in a couple of minutes. Watch it, do not time it.",
       },
       {
-        title: "Check the thigh, then rest",
-        body: "Probe the thickest part of the thigh, avoiding bone: 175–185°F (79–85°C) means the legs are properly tender rather than merely safe. Rest, uncovered, on a rack for 15 minutes so the skin stays crisp.",
+        title: "Check all three temperatures, then rest",
+        body: "Use an instant-read thermometer in the innermost thigh and wing and the thickest part of the breast, avoiding bone. Confirm all three readings are at least 165°F (73.9°C) before removing the duck. Continue cooking if any reading is below 165°F, reducing to 325°F (163°C) if the glaze is darkening too quickly. Thighs may reach 175–185°F (79–85°C) for tenderness, but this is not a substitute for the other readings. Once all three are safe, rest uncovered on a rack for 15 minutes.",
         watchFor:
-          "The safe minimum internal temperature for all poultry, duck included, is 165°F (73.9°C). Whole-bird legs simply eat better well past it.",
+          "Skin colour, clear juices and the temperature of one location do not establish doneness throughout the bird. Do not rely on rest or carryover to reach the safe minimum.",
       },
       {
         title: "Carve skin first, then meat",
@@ -174,10 +174,10 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
       columns: ["Stage", "Oven", "Time or target"],
       rows: [
         ["Set the skin", "425°F (220°C)", "25 minutes"],
-        ["Render", "325°F (165°C)", "60–75 minutes, drain fat twice"],
+        ["Render", "325°F (163°C)", "60–75 minutes; use a deep tray"],
         ["Lacquer", "425°F (220°C)", "10–15 minutes, watch closely"],
         ["Thigh, for tenderness", "—", "175–185°F (79–85°C)"],
-        ["Poultry safe minimum", "—", "165°F (73.9°C)"],
+        ["Poultry safe minimum", "—", "165°F (73.9°C) in thigh, wing and breast before removal"],
       ],
     },
     quackFix: [
@@ -185,7 +185,7 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
         symptom: "Skin is leathery rather than crisp",
         cause: "Not dry enough before roasting, so the first stage steamed it.",
         fixNow:
-          "Give it a further 8–10 minutes at 425°F (220°C) and serve the skin separately from the meat.",
+          "If the pan is not smoking or overflowing, crisp briefly at high heat while watching closely. Confirm all three internal readings meet 165°F before resting or serving.",
         prevent: "Let the glazed bird dry uncovered in the fridge for a full 24 hours next time.",
       },
       {
@@ -206,14 +206,14 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
       {
         symptom: "Kitchen filled with smoke",
         cause: "Rendered fat pooling and overheating in the tray.",
-        fixNow: "Carefully pour the fat off and add a cup of water to the tray.",
-        prevent: "Drain the tray twice during the render stage, every time.",
+        fixNow: "Turn off the oven. Leave the tray in place and never add water to hot fat. If smoke indicates a possible fire, keep the oven door closed, leave the home and call 911. If there is no fire, allow the fat and tray to cool before handling them. Do not chill a partially cooked duck to finish later.",
+        prevent: "Use a deep oven-rated roasting tray with ample capacity and a stable rack; keep the oven clean, watch the roast and do not let the fat overflow.",
       },
     ],
     leftovers: [
       {
         part: "Rendered fat",
-        use: "Strain and keep it — this is the best batch of duck fat you will get all year.",
+        use: "After the tray has cooled enough to handle safely, strain clean rendered fat and refrigerate promptly.",
         to: "/cook/ways-to-use-duck-fat",
         linkLabel: "Fifteen uses for duck fat",
       },
@@ -245,7 +245,7 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
       },
       {
         q: "Is it safe to serve Peking duck with pink meat near the bone?",
-        a: "Cook whole duck until the thigh reads at least 165°F (73.9°C), the safe minimum for all poultry. In practice the legs taste better at 175–185°F (79–85°C), which puts safety well behind you.",
+        a: "Pink colour alone does not establish safety. Check the innermost thigh and wing and the thickest part of the breast, avoiding bone: all three must reach at least 165°F (73.9°C) before removal for rest. Legs may reach 175–185°F (79–85°C) for tenderness.",
       },
     ],
     related: [
@@ -265,7 +265,7 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
         linkLabel: "Where to buy duck online",
       },
     ],
-    sourceIds: ["usdaPoultryTemp", "usdaPoultryPrep", "usdaThawing", "usdaDangerZone"],
+    sourceIds: ["usdaPoultryTemp", "usdaPoultryPrep", "usdaThawing", "usdaDangerZone", "federalPoultryRoastingChart", "usfaOvenFire"],
   },
 
   "oven-roasted-duck-breast": {
@@ -1305,8 +1305,8 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
       cut: "Whole duck or bone-in duck breast",
       biggestRisk: "Over-smoking — heavy smoke plus duck fat turns acrid quickly",
       essentialTechnique: "Low, clean smoke at 225–250°F (107–121°C) with a hot finish",
-      targetResult: "Breast around 135–145°F (57–63°C); a thin, dry, mahogany skin",
-      essentialTool: "A leave-in probe thermometer",
+      targetResult: "Whole duck: thigh, wing and breast at least 165°F (73.9°C); breast-only: each breast at least 165°F; thin, dry, mahogany skin",
+      essentialTool: "Food thermometer and smoker-chamber thermometer",
       saveAfterwards: "Smoked drippings — a small amount transforms beans and greens",
     },
     ingredientGroups: [
@@ -1340,7 +1340,7 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
     equipment: [
       {
         label: "Leave-in probe thermometer",
-        why: "Opening a smoker to check temperature costs heat and time. A probe lets you track the breast without lifting the lid.",
+        why: "A leave-in probe monitors one spot. Use a reliable food thermometer to verify all required internal locations and a separate chamber thermometer to monitor smoker heat.",
         to: "/gear/best-thermometer-for-duck",
         linkLabel: "Thermometer buying guide",
       },
@@ -1352,7 +1352,7 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
     before: [
       {
         heading: "Dry-cure, then air-dry",
-        body: "Rub the salt, sugar, pepper and optional five-spice over the bird and refrigerate uncovered for 8–12 hours. Rinse lightly, pat dry, and leave uncovered another 2–4 hours so the surface forms a dry pellicle that smoke adheres to.",
+        body: "Rub the salt, sugar, pepper and optional five-spice over the fully thawed duck and refrigerate uncovered on a rimmed tray on the lowest shelf at or below 40°F (4.4°C) for 8–12 hours. Pat dry, then air-dry uncovered in the refrigerator another 2–4 hours so the surface forms a dry pellicle that smoke adheres to.",
       },
       {
         heading: "Pick the right wood",
@@ -1362,11 +1362,11 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
     steps: [
       {
         title: "Score and set up the smoker",
-        body: "Score the fat cap shallowly to help it render. Bring the smoker to a steady 225–250°F (107–121°C) with a drip tray under the bird.",
+        body: "Score the fat cap shallowly to help it render. Bring the smoker to a steady 225–250°F (107–121°C), monitored with a chamber thermometer. Position a suitable drip tray under the duck to keep fat off the heat source.",
       },
       {
         title: "Smoke to temperature, not to time",
-        body: "Smoke for roughly 1.5–2.5 hours depending on cut and size. Breast should reach 130–140°F (54–60°C); legs on a whole bird want 175–185°F (79–85°C).",
+        body: "Smoke in one uninterrupted cook. Allow roughly 1.5–2.5 hours or longer depending on cut, weight and equipment; time is not the doneness test. Before transferring for the hot finish, measure at least 165°F (73.9°C) in the innermost thigh and wing and the thickest part of the breast for a whole bird, or the thickest part of each bone-in breast separately for breasts alone, avoiding bone. Continue cooking if any reading is below 165°F. Legs may be cooked further for tenderness.",
         watchFor:
           "If the legs lag badly behind, separate the bird into breast and leg pieces next time and smoke them apart.",
       },
@@ -1378,14 +1378,16 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
       },
       {
         title: "Finish hot for the skin",
-        body: "Smoked skin is rarely crisp on its own. Finish under a hot broiler or in a 450°F (230°C) oven for 5–10 minutes, or sear the breast skin-side down in a dry pan.",
+        body: "Once the duck has reached the measured safe temperature throughout, crisp the skin under a hot broiler or in a 450°F (230°C) oven for 5–10 minutes, or for breast-only pieces, sear skin-side down in a dry pan. Stay nearby and prevent hot fat from overflowing or reaching the heat source.",
         watchFor: "Sugar from the cure browns fast — stay with it.",
       },
       {
+        title: "Check internal temperatures",
+        body: "For a whole bird, measure the innermost thigh and wing and the thickest part of the breast, avoiding bone. For breasts alone, check the thickest part of each bone-in breast separately, away from bone. Every required reading must be at least 165°F (73.9°C) before resting or slicing. Continue cooking if any reading is below 165°F; do not rely on carryover or colour. Thighs may reach 175–185°F for tenderness, not as a substitute for the other readings.",
+      },
+      {
         title: "Rest and slice",
-        body: "Rest 10 minutes, then slice the breast across the grain and serve with the plum sauce spooned alongside.",
-        watchFor:
-          "The safe minimum for all poultry is 165°F (73.9°C); smoking to a lower breast temperature is a culinary choice.",
+        body: "Only after all required locations have reached the safe minimum, rest 10 minutes, then slice the breast across the grain and serve with the plum sauce spooned alongside.",
       },
     ],
     temperatures: {
@@ -1393,9 +1395,9 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
       columns: ["Stage", "Target", "Notes"],
       rows: [
         ["Smoker chamber", "225–250°F (107–121°C)", "Steady and clean; thin blue smoke"],
-        ["Breast pull", "130–140°F (54–60°C)", "Before the hot finish"],
-        ["Leg / thigh", "175–185°F (79–85°C)", "Needs longer than the breast"],
-        ["USDA recommendation", "165°F (73.9°C)", "Food-safety minimum for poultry"],
+        ["Breast / whole bird", "165°F (73.9°C) minimum", "Each breast alone; for whole duck check thigh, wing and breast before rest"],
+        ["Leg / thigh", "175–185°F (79–85°C)", "Optional tenderness target, not the only safety check"],
+        ["Poultry safe minimum", "165°F (73.9°C)", "Measure before removal; do not rely on carryover"],
       ],
     },
     quackFix: [
@@ -1409,7 +1411,7 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
       {
         symptom: "Skin is leathery, not crisp",
         cause: "Low-temperature smoke dries skin without crisping it.",
-        fixNow: "Blast under a hot broiler for a few minutes.",
+        fixNow: "After confirming the safe minimum in every required location, crisp briefly under the broiler, watching closely.",
         prevent: "Always plan a hot finishing stage into the cook.",
       },
       {
@@ -1467,7 +1469,7 @@ export const RECIPE_CONTENT: Record<string, RecipeContent> = {
         linkLabel: "Where to buy duck online",
       },
     ],
-    sourceIds: ["usdaPoultryTemp", "usdaPoultryPrep"],
+    sourceIds: ["usdaPoultryTemp", "usdaPoultryPrep", "usdaDuckMeasuredTemperature", "usdaSmokingThermometers"],
   },
   "duck-a-lorange": {
     slug: "duck-a-lorange",

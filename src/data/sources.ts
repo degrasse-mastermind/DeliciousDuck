@@ -71,6 +71,22 @@ export const SOURCES: Record<string, SourceRef> = {
     checked: "2026-08",
   },
 
+  usdaSmokingThermometers: {
+    id: "usdaSmokingThermometers",
+    label: "Do you need a thermometer when smoking meat?",
+    publisher: "USDA Food Safety and Inspection Service",
+    url: "https://ask.fsis.usda.gov/article/Do-you-need-a-thermometer-when-smoking-meat",
+    note: "Monitor food and smoker temperatures separately; the recommended smoker chamber range is 225–300°F.",
+    checked: "2026-12-24",
+  },
+  usfaOvenFire: {
+    id: "usfaOvenFire",
+    label: "Fire is Everyone's Fight: Cooking fire safety",
+    publisher: "U.S. Fire Administration",
+    url: "https://www.usfa.fema.gov/ax/materials_fief/downloads/fief-community-outreach-guide.pdf#page=20",
+    note: "For an oven fire, switch off the oven if safe, keep the door shut, and call emergency services. Never add water to a grease fire or move a burning pan.",
+    checked: "2026-12-24",
+  },
   federalPoultryRoastingChart: {
     id: "federalPoultryRoastingChart",
     label: "Meat and Poultry Roasting Charts",
