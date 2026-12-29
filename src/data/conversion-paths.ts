@@ -589,6 +589,11 @@ export const CONVERSION_PATHS: ConversionPath[] = [
  * later decision module without changing historical module IDs.
  */
 export const INLINE_CONVERSION_PATHS = {
+  thaw_to_cook_thermometer_options: {
+    sourcePath: "/learn/how-to-thaw-duck",
+    destination: "/gear/best-thermometer-for-duck",
+    intent: "temperature_verification",
+  },
   whole_duck_timing_inline_planner: {
     sourcePath: "/learn/whole-duck-cooking-time",
     destination: "/tools/duck-cooking-time-planner",

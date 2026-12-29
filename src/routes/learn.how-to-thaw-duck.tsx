@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArticleShell, Callout, DataTable, FaqList, Section } from "@/components/site/ArticleShell";
 import { ConversionPaths } from "@/components/site/ConversionPaths";
+import { INLINE_CONVERSION_PATHS } from "@/data/conversion-paths";
+import { trackConversionPathClick } from "@/lib/analytics";
 import { RelatedGuides } from "@/components/site/RelatedGuides";
 import { SourceNotes } from "@/components/site/SourceNotes";
 import { guideByPath } from "@/data/guides";
@@ -10,6 +12,8 @@ import { ThanksgivingHubLink } from "@/components/site/ThanksgivingPlan";
 import { THANKSGIVING_INBOUND_PLACEMENTS } from "@/data/thanksgiving-hub";
 
 const GUIDE = guideByPath("/learn/how-to-thaw-duck")!;
+const THAW_PROBE_PLACEMENT = "thaw_to_cook_thermometer_options";
+const THAW_PROBE = INLINE_CONVERSION_PATHS[THAW_PROBE_PLACEMENT];
 
 export const Route = createFileRoute("/learn/how-to-thaw-duck")({
   head: () => ({
@@ -151,6 +155,31 @@ function HowToThawDuckPage() {
           cooked meat than to hold it raw any longer.
         </p>
       </Section>
+
+      <Callout label="Ready to cook?">
+        <p>
+          Use the reliable food thermometer you already have. For a whole duck, check that the
+          thickest breast and innermost thigh and wing each reach at least 165°F (73.9°C),
+          avoiding bone, before removing the bird. Do not delay cooking after cold-water or microwave thawing to shop for equipment.
+        </p>
+        <p>
+          Planning ahead and don't have a reliable thermometer?{" "}
+          <Link
+            to={THAW_PROBE.destination}
+            hash="thermometer_options"
+            data-placement={THAW_PROBE_PLACEMENT}
+            onClick={() => trackConversionPathClick({
+              destination: THAW_PROBE.destination,
+              intent: THAW_PROBE.intent,
+              placement: THAW_PROBE_PLACEMENT,
+            })}
+            className="text-primary underline underline-offset-4"
+          >
+            Compare instant-read and leave-in thermometer options
+          </Link>
+          .
+        </p>
+      </Callout>
 
       <Section id="mail-order" heading="If the duck is arriving by post">
         <p>
