@@ -301,7 +301,7 @@ const THERMOMETER: DecisionGuideMeta = {
       {
         criterion: "Duck cook it suits",
         values: [
-          "Breast; final check before carving a whole bird",
+          "Breast; three-site temperature check before removing a whole bird from heat",
           "Whole roast; confit",
           "Diagnosing whole-roast timing",
           "Pre-heating a pan for the sear",

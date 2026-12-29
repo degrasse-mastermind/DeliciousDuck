@@ -66,8 +66,8 @@ function Page() {
         <div className="mt-12">
           <ToolAssumptions
             items={[
-            { label: "Pull temperatures", value: "The temperature to remove from heat, not the final temperature — carryover typically adds 2–5°F (1–3°C) during the rest." },
-            { label: "Where to measure", value: "The thickest part of the muscle, avoiding bone and fat, with a calibrated instant-read probe." },
+            { label: "Pull temperatures", value: "For a whole duck, remove only after all three measured sites reach 165°F. Temperature may continue rising during rest. Never rely on carryover to reach the safe minimum." },
+            { label: "Where to measure", value: "For a whole duck, check the thickest breast and innermost thigh and wing, avoiding bone. For pieces, check the thickest part of each piece away from bone with a calibrated thermometer." },
             { label: "Culinary versus USDA targets", value: "Medium-rare breast targets are a culinary convention below the USDA 165°F (73.9°C) poultry minimum, and are flagged as such in the results." },
             { label: "Not modelled", value: "Thermometer calibration error, individual health risk factors, sous-vide time-at-temperature pasteurisation, or ground/mechanically tenderised duck." },
             ]}

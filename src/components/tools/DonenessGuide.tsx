@@ -25,7 +25,7 @@ const METHODS_BY_CUT: Record<Cut, { key: Method; label: string }[]> = {
 
 const OUTCOMES_BY_CUT: Record<Cut, { key: Outcome; label: string }[]> = {
   whole: [
-    { key: "medium", label: "Breast medium, legs cooked through" },
+    { key: "medium", label: "Juicy breast, tender legs (165°F minimum)" },
     { key: "wellDone", label: "Well done throughout" },
   ],
   breast: [
@@ -58,11 +58,11 @@ function getGuidance(cut: Cut, method: Method, outcome: Outcome): Guidance {
   }
   if (cut === "whole") {
     return {
-      probe: "Probe the thickest part of the inner thigh, avoiding the bone, and check the breast separately.",
-      pullTemp: "Pull the whole bird once the thigh reads 165°F (73.9°C) or higher; the breast will run hotter given its faster heat penetration.",
-      carryover: "A whole roasted duck carries over 5–8°F (3–4°C) in the thigh during rest, more in a well-insulated oven-proof platter.",
+      probe: "Check the thickest part of the breast and the innermost parts of the thigh and wing, avoiding bone.",
+      pullTemp: "All three readings must be at least 165°F (73.9°C) before removing the duck. If any reading is below 165°F, keep cooking.",
+      carryover: "Temperature may rise during resting, but never rely on carryover to reach the safe minimum.",
       rest: "20–25 minutes, loosely tented, before carving — this also lets rendered fat settle.",
-      texture: "Juices should run clear where the thigh meets the body; no pink at the joint.",
+      texture: "Thighs may be cooked further to 175–185°F for tenderness. Colour, juices and timing do not establish safety.",
       isBelowUsda: false,
     };
   }
@@ -259,7 +259,7 @@ export function DonenessGuide() {
               risk from foodborne illness.
             </p>
           ) : (
-            <p>This target meets or exceeds the USDA minimum internal temperature for poultry.</p>
+            <p>Check the measured internal temperature against the USDA minimum for poultry; time and colour cannot confirm safety.</p>
           )}
         </SafetyNote>
       </div>
