@@ -194,3 +194,26 @@ describe("whole-duck conversion placement tracking", () => {
     expect(affiliateCaptures()).toHaveLength(0);
   });
 });
+
+describe("thaw-to-thermometer handoff", () => {
+  it("records a unique internal step, and retains exact destination product attribution", async () => {
+    const gtag = vi.fn();
+    const { analytics, links } = await loadAnalytics("/learn/how-to-thaw-duck", gtag);
+    const input = {
+      destination: "/gear/best-thermometer-for-duck",
+      intent: "temperature_verification" as const,
+      placement: "thaw_to_cook_thermometer_options",
+    };
+    analytics.trackConversionPathClick(input);
+    analytics.trackConversionPathClick(input);
+    expect(sdk.capture.mock.calls.filter(([name]) => name === "internal_conversion_click")).toHaveLength(1);
+    expect(affiliateCaptures()).toHaveLength(0);
+    setLocation(input.destination);
+    const link = links.commercialLinkById("amazon-tp19h-thermometer")!;
+    analytics.trackCommercialClick({link,placement:"thermometer_options"});
+    expect(affiliateCaptures()).toHaveLength(1);
+    expect(affiliateCaptures()[0]?.[1]).toMatchObject({
+      source_path:input.destination, placement:"thermometer_options", commercial_link_id:"amazon-tp19h-thermometer",
+    });
+  });
+});
