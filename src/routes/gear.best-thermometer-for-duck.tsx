@@ -102,7 +102,7 @@ function Page() {
             "TP19H has motion wake and a AAA battery. Its IP65 rating supports rinsing, not submersion or dishwasher cleaning.",
             "TP16 has a magnetic/tabletop display and a AAA battery. It monitors one location and has no wireless remote monitoring.",
             "Keep the TP16 display outside the oven and follow the manufacturer’s probe and cable limits.",
-            "For a whole bird, verify the innermost thigh and wing and thickest breast, avoiding bone.",
+            "For a whole bird, check the innermost thigh and wing and thickest breast, avoiding bone; all three readings must reach at least 165°F before removing the duck.",
           ]}
           footnote="Model identities and specifications reviewed October 15, 2026. Check the listing before purchase; availability and terms can change."
         />
@@ -124,7 +124,7 @@ function Page() {
           columns={["Cook profile", "Best tool", "Why"]}
           rows={[
             ["Breast-first cook", "Fast instant-read", "You're checking a thin cut inside a window measured in seconds; you need to be there and read it fast."],
-            ["Whole-roast cook", "Leave-in probe with alarm, or instant-read for a final check", "A two-hour roast benefits from continuous monitoring; a final instant-read spot-check confirms the read before carving."],
+            ["Whole-roast cook", "Leave-in probe with alarm, or instant-read for a final check", "Continuous monitoring shows the trend; confirm at least 165°F in the thickest breast and innermost thigh and wing before removal."],
             ["Confit / long, low cook", "Leave-in probe, or scheduled spot-checks", "The cook runs for hours at low, stable heat — continuous monitoring saves you from opening the oven repeatedly."],
           ]}
         />
@@ -167,9 +167,7 @@ function Page() {
 
       <Section id="ergonomics" heading="Probe placement ergonomics" level={3}>
         <p>
-          On a whole bird, you're aiming for the thickest part of the thigh without touching bone —
-          a task that's much easier with a probe that has some stiffness and a clear depth marker or
-          guard, rather than a floppy, unmarked wire.
+          On a whole bird, check the thickest breast and the innermost thigh and wing without touching bone. All three must measure at least 165°F (73.9°C) before removal. A stiff probe with a clear depth marker or guard helps you reach each location.
         </p>
       </Section>
 
@@ -216,7 +214,7 @@ function Page() {
         </p>
         <p>
           <strong>Choose both if:</strong> you do a genuine mix of both cooking styles — a leave-in
-          probe for the long cook, an instant-read for the final check before carving or slicing.
+          probe for the long cook, an instant-read for the final three-site temperature check before removing a whole duck from heat.
         </p>
         <p>
           For the actual target numbers and probe placement to use with whichever tool you choose,
